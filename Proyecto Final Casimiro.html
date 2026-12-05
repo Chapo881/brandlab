@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRANDLAB — Branding Personal Digital</title>
+<meta name="description" content="Laboratorio académico de investigación sobre branding personal digital: identidad, posicionamiento y reputación en la era digital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1730; --navy2:#122744; --tech:#1769AA; --mid:#247DB5; --light:#62B6E8;
+  --cyan:#39C5D8; --gray:#A9B9CC; --white:#FFFFFF; --bg:#F3F7FB;
+  --ink:#0E1B33; --ink2:#3A4B66; --line:#D7E2EE; --lineDark:rgba(169,185,204,.18);
+  --ok:#1E9E6A; --warn:#C98A12; --bad:#C2413B;
+  --r:14px; --r-sm:9px;
+  --shadow:0 10px 30px -14px rgba(11,23,48,.35);
+  --font-h:"Manrope","Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-b:"Inter","Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;font-family:var(--font-b);color:var(--ink);background:var(--bg);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;display:block}
+a{color:var(--tech)}
+a:hover{color:var(--mid)}
+h1,h2,h3,h4{font-family:var(--font-h);line-height:1.2;margin:0 0 .5em;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.2vw,2.5rem);font-weight:800}
+h3{font-size:1.28rem;font-weight:700;margin-top:1.6em}
+h4{font-size:1.02rem;font-weight:700}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--cyan);color:var(--navy);padding:8px 14px;border-radius:8px;z-index:200;font-weight:700}
+.skip:focus{left:12px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mid);font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:18px;height:2px;background:currentColor}
+.dark .eyebrow{color:var(--cyan)}
+.lead{font-size:1.1rem;color:var(--ink2);max-width:780px}
+.dark .lead{color:var(--gray)}
+.muted{color:var(--ink2)}
+.small{font-size:.86rem}
+.cite{font-size:.84em;color:var(--tech);white-space:nowrap;font-weight:500}
+.dark .cite{color:var(--light)}
+
+/* ---------- Barra superior ---------- */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--mid),var(--cyan));z-index:120}
+header.top{position:fixed;top:0;left:0;right:0;z-index:110;background:rgba(11,23,48,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--lineDark)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--font-h);font-weight:800;letter-spacing:.08em}
+.logo:hover{color:#fff}
+.logo .mark{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--tech),var(--cyan));display:grid;place-items:center;font-size:.8rem;color:var(--navy)}
+.logo small{display:block;font-family:var(--mono);font-weight:500;font-size:.6rem;letter-spacing:.14em;color:var(--gray)}
+.menu{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0}
+.menu>li>a,.menu>li>button{color:#dfe8f3;text-decoration:none;font-size:.9rem;font-weight:500;padding:8px 12px;border-radius:8px;background:none;border:0;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:6px}
+.menu>li>a:hover,.menu>li>button:hover,.menu>li>button[aria-expanded="true"]{background:rgba(98,182,232,.14);color:#fff}
+.dd{position:relative}
+.dd-panel{position:absolute;top:calc(100% + 8px);right:0;width:min(560px,92vw);background:var(--navy2);border:1px solid var(--lineDark);border-radius:var(--r);padding:12px;display:none;grid-template-columns:1fr 1fr;gap:4px;box-shadow:0 24px 50px -20px rgba(0,0,0,.6)}
+.dd-panel.open{display:grid}
+.dd-panel a{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:9px;color:#e6eef7;text-decoration:none;font-size:.88rem;line-height:1.35}
+.dd-panel a:hover{background:rgba(98,182,232,.12)}
+.dd-panel a b{font-family:var(--mono);color:var(--cyan);font-size:.76rem;min-width:22px;padding-top:2px}
+.dd-panel a.visited b::after{content:" ✓";color:var(--ok)}
+.burger{display:none;background:none;border:1px solid var(--lineDark);color:#fff;border-radius:8px;padding:8px 10px;cursor:pointer}
+.visit-chip{font-family:var(--mono);font-size:.72rem;color:var(--gray);border:1px solid var(--lineDark);border-radius:20px;padding:4px 10px;white-space:nowrap}
+.visit-chip b{color:var(--cyan)}
+@media (max-width:980px){
+  .burger{display:block}
+  .menu{position:absolute;top:64px;left:0;right:0;height:calc(100vh - 64px);background:var(--navy);flex-direction:column;align-items:stretch;padding:16px 22px;gap:2px;overflow:auto;display:none}
+  .menu.open{display:flex}
+  .menu>li>a,.menu>li>button{font-size:1rem;padding:12px}
+  .dd-panel{position:static;width:100%;grid-template-columns:1fr;box-shadow:none;margin-top:4px}
+  .visit-chip{align-self:flex-start;margin:8px 12px}
+}
+
+/* ---------- Secciones ---------- */
+section{padding:96px 0}
+.dark{background:var(--navy);color:#EAF1F9}
+.dark2{background:var(--navy2);color:#EAF1F9}
+.dark h2,.dark h3,.dark h4,.dark2 h2,.dark2 h3,.dark2 h4{color:#fff}
+.dark p,.dark2 p{color:#C9D6E6}
+.dark a,.dark2 a{color:var(--light)}
+.light{background:var(--bg)}
+.white{background:#fff}
+.chap-head{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:end;margin-bottom:40px}
+.chap-num{font-family:var(--font-h);font-size:clamp(4rem,9vw,7rem);font-weight:800;line-height:.85;background:linear-gradient(160deg,var(--light),var(--tech));-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (max-width:640px){.chap-head{grid-template-columns:1fr;gap:6px}}
+.sub{border-top:1px solid var(--line);padding-top:34px;margin-top:44px}
+.dark .sub,.dark2 .sub{border-color:var(--lineDark)}
+.sub-tag{font-family:var(--mono);font-size:.8rem;color:var(--mid);font-weight:700}
+.dark .sub-tag,.dark2 .sub-tag{color:var(--cyan)}
+.sub>h3{margin-top:.2em}
+
+/* ---------- Componentes ---------- */
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:900px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:0 1px 0 rgba(11,23,48,.03)}
+.card h4{margin-bottom:.4em}
+.card p:last-child{margin-bottom:0}
+.dark .card,.dark2 .card{background:rgba(18,39,68,.72);border-color:var(--lineDark)}
+.dark2 .card{background:rgba(11,23,48,.55)}
+.card.accent{border-top:3px solid var(--cyan)}
+.ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(23,105,170,.12),rgba(57,197,216,.18));color:var(--tech);margin-bottom:12px}
+.dark .ic,.dark2 .ic{background:rgba(57,197,216,.14);color:var(--cyan)}
+.ic svg{width:22px;height:22px}
+.tag{display:inline-block;font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:20px;background:rgba(36,125,181,.12);color:var(--tech);font-weight:600}
+.dark .tag,.dark2 .tag{background:rgba(57,197,216,.15);color:var(--cyan)}
+.tag.demo{background:rgba(201,138,18,.15);color:#9a6a0b}
+.dark .tag.demo{background:rgba(201,138,18,.22);color:#F2C566}
+.tag.theory{background:rgba(23,105,170,.12)}
+.tag.example{background:rgba(30,158,106,.13);color:#167a52}
+.dark .tag.example,.dark2 .tag.example{color:#6fdcae;background:rgba(30,158,106,.2)}
+.callout{border-left:4px solid var(--cyan);background:rgba(57,197,216,.08);padding:16px 20px;border-radius:0 var(--r-sm) var(--r-sm) 0;margin:20px 0}
+.callout.warn{border-color:var(--warn);background:rgba(201,138,18,.08)}
+.dark .callout,.dark2 .callout{background:rgba(57,197,216,.08)}
+.quote{font-family:var(--font-h);font-size:1.15rem;font-weight:600;color:var(--navy);border-left:4px solid var(--tech);padding:6px 0 6px 18px;margin:22px 0}
+.dark .quote,.dark2 .quote{color:#fff;border-color:var(--cyan)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-h);font-weight:700;font-size:.95rem;padding:12px 20px;border-radius:10px;border:1px solid transparent;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-p{background:var(--cyan);color:var(--navy)}
+.btn-p:hover{background:#5fd5e5;color:var(--navy)}
+.btn-o{background:transparent;color:#fff;border-color:rgba(169,185,204,.45)}
+.btn-o:hover{background:rgba(98,182,232,.12);color:#fff}
+.btn-s{background:var(--tech);color:#fff}
+.btn-s:hover{background:var(--mid);color:#fff}
+.btn-g{background:#fff;color:var(--tech);border-color:var(--line)}
+.btn-g:hover{border-color:var(--mid);color:var(--mid)}
+.btn-sm{padding:8px 14px;font-size:.85rem}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+/* Tablas */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff;margin:18px 0}
+.dark .tbl-wrap,.dark2 .tbl-wrap{background:rgba(18,39,68,.6);border-color:var(--lineDark)}
+table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:620px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.dark th,.dark td,.dark2 th,.dark2 td{border-color:var(--lineDark)}
+th{background:var(--navy2);color:#fff;font-family:var(--font-h);font-size:.84rem;letter-spacing:.02em;position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even) td{background:rgba(243,247,251,.6)}
+.dark tbody tr:nth-child(even) td,.dark2 tbody tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+
+/* Línea del tiempo */
+.timeline{position:relative;margin:26px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--cyan),var(--tech))}
+.tl-item{position:relative;padding:0 0 22px}
+.tl-item::before{content:"";position:absolute;left:-26px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--navy);border:3px solid var(--cyan)}
+.light .tl-item::before,.white .tl-item::before{background:#fff}
+.tl-year{font-family:var(--mono);font-weight:700;color:var(--mid);font-size:.85rem}
+.dark .tl-year,.dark2 .tl-year{color:var(--cyan)}
+.tl-item h4{margin:.15em 0 .25em}
+.tl-h{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:24px 0;position:relative}
+.tl-h::before{content:"";position:absolute;top:22px;left:4%;right:4%;height:2px;background:linear-gradient(90deg,var(--tech),var(--cyan))}
+.tl-h .st{position:relative;padding-top:46px}
+.tl-h .st::before{content:"";position:absolute;top:14px;left:0;width:18px;height:18px;border-radius:50%;background:var(--navy);border:3px solid var(--cyan)}
+@media (max-width:820px){.tl-h{grid-template-columns:1fr}.tl-h::before{display:none}.tl-h .st{padding-top:0;padding-left:30px}.tl-h .st::before{top:3px}}
+
+/* Desplegables */
+details.acc{background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);margin:10px 0;overflow:hidden}
+.dark details.acc,.dark2 details.acc{background:rgba(18,39,68,.6);border-color:var(--lineDark)}
+details.acc summary{cursor:pointer;padding:14px 18px;font-family:var(--font-h);font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::after{content:"+";font-size:1.3rem;color:var(--mid);line-height:1}
+details.acc[open] summary::after{content:"–"}
+details.acc .acc-b{padding:0 18px 16px}
+
+/* Barras */
+.bar{height:10px;border-radius:10px;background:#E3EBF4;overflow:hidden}
+.dark .bar,.dark2 .bar{background:rgba(255,255,255,.08)}
+.bar>span{display:block;height:100%;background:linear-gradient(90deg,var(--tech),var(--cyan));border-radius:10px;transition:width .6s}
+.bar-row{display:grid;grid-template-columns:minmax(120px,1.2fr) 3fr 52px;gap:12px;align-items:center;margin:9px 0;font-size:.9rem}
+.bar-row .v{font-family:var(--mono);font-size:.82rem;text-align:right}
+
+/* Formularios */
+label{font-weight:600;font-size:.9rem;display:block;margin-bottom:6px}
+input[type=text],input[type=number],input[type=date],input[type=search],select,textarea{width:100%;font:inherit;font-size:.95rem;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+textarea{min-height:74px;resize:vertical}
+.dark input,.dark select,.dark textarea,.dark2 input,.dark2 select,.dark2 textarea{background:rgba(11,23,48,.6);border-color:rgba(169,185,204,.3);color:#fff}
+.field{margin-bottom:14px}
+.chk{display:flex;gap:8px;flex-wrap:wrap}
+.chk label{font-weight:500;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--line);border-radius:20px;cursor:pointer;background:#fff;margin:0}
+.dark .chk label,.dark2 .chk label{background:rgba(11,23,48,.5);border-color:rgba(169,185,204,.3)}
+.chk input{accent-color:var(--tech)}
+
+/* Lab panel (herramientas) */
+.lab{background:linear-gradient(180deg,var(--navy2),var(--navy));color:#EAF1F9;border-radius:18px;padding:26px;border:1px solid var(--lineDark);position:relative;overflow:hidden;margin:26px 0}
+.lab::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(98,182,232,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(98,182,232,.05) 1px,transparent 1px);background-size:26px 26px;pointer-events:none}
+.lab>*{position:relative;z-index:1}
+.lab h3,.lab h4{color:#fff;margin-top:0}
+.lab p{color:#C9D6E6}
+.lab-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.lab .card{background:rgba(11,23,48,.6);border-color:var(--lineDark)}
+.lab input,.lab select,.lab textarea{background:rgba(11,23,48,.7);border-color:rgba(169,185,204,.3);color:#fff}
+.lab .chk label{background:rgba(11,23,48,.6);border-color:rgba(169,185,204,.3);color:#e4ecf5}
+.lab label{color:#e4ecf5}
+.lab .tbl-wrap{background:rgba(11,23,48,.5);border-color:var(--lineDark)}
+.lab th,.lab td{border-color:var(--lineDark)}
+.lab tbody tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.lab .bar{background:rgba(255,255,255,.08)}
+
+/* KPI tiles */
+.kpi{padding:18px;border-radius:var(--r);background:#fff;border:1px solid var(--line)}
+.lab .kpi,.dark .kpi{background:rgba(11,23,48,.6);border-color:var(--lineDark)}
+.kpi .n{font-family:var(--font-h);font-size:2rem;font-weight:800;color:var(--navy);line-height:1}
+.lab .kpi .n,.dark .kpi .n{color:#fff}
+.kpi .l{font-size:.82rem;color:var(--ink2);margin-top:6px}
+.lab .kpi .l,.dark .kpi .l{color:var(--gray)}
+
+/* Hero */
+.hero{min-height:100vh;padding:130px 0 70px;background:radial-gradient(1200px 600px at 85% 15%,rgba(36,125,181,.35),transparent 60%),radial-gradient(800px 500px at 0% 100%,rgba(57,197,216,.15),transparent 60%),var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(98,182,232,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(98,182,232,.06) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,#000 40%,transparent)}
+.hero .wrap:first-child{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+@media (max-width:920px){.hero .wrap:first-child{grid-template-columns:1fr}}
+.hero .wrap{position:relative}
+input[type=range]{accent-color:var(--cyan)}
+.lab .tag:not(.demo):not(.example){color:var(--cyan);background:rgba(57,197,216,.15)}
+.hero h1{font-size:clamp(2.5rem,6.4vw,4.8rem);font-weight:800;letter-spacing:-.025em;margin:.25em 0 .2em;line-height:1.02}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--light),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .subt{font-family:var(--font-h);font-size:clamp(1.1rem,2vw,1.4rem);color:var(--light);font-weight:600;margin-bottom:18px}
+.hero p.desc{color:#C9D6E6;max-width:600px;font-size:1.05rem}
+.status{display:flex;gap:10px;flex-wrap:wrap;font-family:var(--mono);font-size:.74rem;color:var(--gray);margin-bottom:6px}
+.status span{border:1px solid var(--lineDark);border-radius:20px;padding:4px 11px}
+.status .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cyan);margin-right:6px;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.hero-ind{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:50px;position:relative}
+@media (max-width:760px){.hero-ind{grid-template-columns:repeat(2,1fr)}}
+.hero-ind .kpi{background:rgba(18,39,68,.7);border-color:var(--lineDark)}
+.hero-ind .kpi .n{color:#fff;font-size:1.7rem}
+.hero-ind .kpi .l{color:var(--gray)}
+.float{animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* Mockup redes */
+.mock{background:#fff;border-radius:16px;border:1px solid var(--line);overflow:hidden;color:var(--ink);box-shadow:var(--shadow)}
+.mock .cover{height:64px;background:linear-gradient(120deg,var(--tech),var(--cyan))}
+.mock .bd{padding:0 16px 16px}
+.mock .av{width:62px;height:62px;border-radius:50%;border:4px solid #fff;margin-top:-30px;background:linear-gradient(135deg,var(--navy2),var(--mid));display:grid;place-items:center;color:#fff;font-family:var(--font-h);font-weight:800}
+.mock .nm{font-family:var(--font-h);font-weight:800;margin-top:6px}
+.mock .hl{font-size:.82rem;color:var(--ink2);line-height:1.4}
+.mock .meta{display:flex;gap:14px;font-size:.75rem;color:var(--ink2);margin-top:8px}
+.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:10px}
+.ig-grid div{aspect-ratio:1;border-radius:3px}
+.pbadge{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;color:#fff;font-family:var(--font-h);font-weight:800;font-size:.9rem;flex:none}
+
+/* Diagramas */
+.flow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin:20px 0}
+.flow .node{flex:1;min-width:150px;padding:16px;border-radius:12px;background:#fff;border:1px solid var(--line);position:relative}
+.dark .flow .node,.dark2 .flow .node,.lab .flow .node{background:rgba(11,23,48,.6);border-color:var(--lineDark)}
+.flow .node b{display:block;font-family:var(--font-h);margin-bottom:4px}
+.flow .arrow{display:grid;place-items:center;color:var(--mid);font-size:1.4rem;font-weight:700}
+@media (max-width:760px){.flow .arrow{transform:rotate(90deg);width:100%}}
+
+/* Glosario */
+.glos-item{border:1px solid var(--lineDark);border-radius:10px;margin:8px 0;background:rgba(11,23,48,.55)}
+.glos-item button{width:100%;text-align:left;background:none;border:0;color:#fff;font:inherit;font-family:var(--font-h);font-weight:700;padding:13px 16px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+.glos-item .gb{display:none;padding:0 16px 14px;color:#C9D6E6;font-size:.93rem}
+.glos-item.open .gb{display:block}
+.glos-item mark{background:rgba(57,197,216,.35);color:#fff;border-radius:3px;padding:0 2px}
+
+/* Quiz */
+.q-opt{display:block;width:100%;text-align:left;background:rgba(11,23,48,.6);border:1px solid rgba(169,185,204,.3);color:#EAF1F9;padding:12px 14px;border-radius:10px;margin:8px 0;cursor:pointer;font:inherit}
+.q-opt:hover:not(:disabled){border-color:var(--cyan)}
+.q-opt.correct{border-color:var(--ok);background:rgba(30,158,106,.2)}
+.q-opt.wrong{border-color:var(--bad);background:rgba(194,65,59,.2)}
+.q-fb{margin-top:10px;padding:12px 14px;border-radius:10px;background:rgba(57,197,216,.1);font-size:.93rem;display:none}
+
+/* Ficha identidad */
+.ficha{background:#fff;color:var(--ink);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.ficha .fh{background:linear-gradient(120deg,var(--navy),var(--tech));color:#fff;padding:20px}
+.ficha .fh h4{color:#fff;font-size:1.3rem;margin:0}
+.ficha .fb{padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:620px){.ficha .fb{grid-template-columns:1fr}}
+.ficha .fb div span{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mid)}
+.chipline{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chipline i{font-style:normal;font-size:.8rem;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:2px 10px}
+
+/* Calendario */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .dh{font-family:var(--mono);font-size:.72rem;text-align:center;color:var(--gray);padding:4px 0}
+.cal .day{min-height:78px;border-radius:9px;background:rgba(11,23,48,.55);border:1px solid var(--lineDark);padding:6px;font-size:.72rem;overflow:hidden}
+.cal .day .dn{font-family:var(--mono);color:var(--gray);font-size:.7rem}
+.cal .day.out{opacity:.35}
+.cal .ev{display:block;margin-top:3px;padding:2px 5px;border-radius:5px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:620px){.cal .day{min-height:54px}.cal .ev{font-size:0;height:6px;padding:0}}
+
+/* Moodboard */
+.swatch{height:70px;border-radius:10px;display:flex;align-items:flex-end;padding:8px;font-family:var(--mono);font-size:.7rem;color:#fff}
+
+/* Referencias */
+.ref-card{display:flex;flex-direction:column;gap:6px;height:100%}
+.ref-card .rt{font-family:var(--font-h);font-weight:700;line-height:1.3}
+.ref-card .ra{font-size:.86rem;color:var(--ink2)}
+.ref-card .ry{font-family:var(--mono);font-size:.8rem;color:var(--mid)}
+.ref-card .rl{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.filter-btn{font:inherit;font-size:.84rem;border:1px solid var(--line);background:#fff;color:var(--ink2);padding:7px 13px;border-radius:20px;cursor:pointer}
+.filter-btn.on{background:var(--tech);color:#fff;border-color:var(--tech)}
+.apa a,.card a{overflow-wrap:anywhere}
+.apa{overflow-wrap:anywhere;padding-left:2.2em;text-indent:-2.2em;margin:0 0 12px;font-size:.93rem}
+
+/* Navegación entre capítulos */
+.chap-nav{display:flex;justify-content:space-between;gap:12px;margin-top:56px;flex-wrap:wrap}
+.chap-nav a{font-family:var(--font-h);font-weight:700;text-decoration:none;font-size:.9rem;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--tech)}
+.dark .chap-nav a,.dark2 .chap-nav a{background:transparent;border-color:var(--lineDark);color:var(--light)}
+.totop{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;background:var(--cyan);color:var(--navy);border:0;cursor:pointer;font-size:1.2rem;font-weight:800;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s;z-index:100}
+.totop.show{opacity:1;pointer-events:auto}
+
+/* Pie */
+footer{background:#071022;color:#C9D6E6;padding:70px 0 30px;font-size:.92rem}
+footer h4{color:#fff;font-size:.95rem}
+footer a{color:var(--light);text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin:5px 0}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+@media (max-width:860px){.fgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.fgrid{grid-template-columns:1fr}}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.pie{width:180px;height:180px;border-radius:50%;margin:auto}
+.legend{display:flex;flex-direction:column;gap:6px;font-size:.86rem}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="progress" id="progress" role="progressbar" aria-label="Progreso de lectura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+
+<header class="top">
+  <div class="wrap nav">
+    <a class="logo" href="#inicio" aria-label="BRANDLAB, ir al inicio">
+      <span class="mark">BL</span>
+      <span>BRANDLAB<small>BLUE DIGITAL RESEARCH LAB</small></span>
+    </a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">☰ Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="#inicio">Inicio</a></li>
+      <li class="dd">
+        <button id="ddBtn" aria-expanded="false" aria-controls="ddPanel">Capítulos ▾</button>
+        <div class="dd-panel" id="ddPanel">
+          <a href="#cap01" data-chap="cap01"><b>01</b>Introducción y fundamentos</a>
+          <a href="#cap02" data-chap="cap02"><b>02</b>Conceptualización del branding personal</a>
+          <a href="#cap03" data-chap="cap03"><b>03</b>Branding personal digital</a>
+          <a href="#cap04" data-chap="cap04"><b>04</b>Plataformas y canales digitales</a>
+          <a href="#cap05" data-chap="cap05"><b>05</b>Estrategias de posicionamiento</a>
+          <a href="#cap06" data-chap="cap06"><b>06</b>Imagen y comunicación digital</a>
+          <a href="#cap07" data-chap="cap07"><b>07</b>Tecnología e inteligencia artificial</a>
+          <a href="#cap08" data-chap="cap08"><b>08</b>Medición de resultados y casos</a>
+          <a href="#cap09" data-chap="cap09"><b>09</b>Investigación de campo y conclusiones</a>
+        </div>
+      </li>
+      <li><a href="#laboratorio">Laboratorio</a></li>
+      <li><a href="#referencias">Referencias</a></li>
+      <li><span class="visit-chip" id="visitChip" title="Capítulos visitados en este navegador">Visitados <b id="visitCount">0</b>/9</span></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ======================= PORTADA ======================= -->
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <div class="status"><span><i class="dot"></i>Laboratorio activo</span><span>Investigación académica · v1.0</span><span>Idioma: español</span></div>
+      <p class="eyebrow" style="margin-top:22px">BRANDLAB · Blue Digital Research Lab</p>
+      <h1>Branding Personal <em>Digital</em></h1>
+      <p class="subt">Identidad, posicionamiento y reputación en la era digital.</p>
+      <p class="desc">BRANDLAB es un laboratorio académico que investiga cómo las personas construyen, gestionan y posicionan su marca personal por medio de plataformas, herramientas y estrategias digitales. A lo largo de nueve capítulos se revisa la teoría, se comparan plataformas y se proponen actividades para que cada visitante aplique lo aprendido a su propia presencia en línea.</p>
+      <div class="row" style="margin-top:26px">
+        <a class="btn btn-p" href="#cap01">Explorar investigación →</a>
+        <a class="btn btn-o" href="#proyecto">Conocer el proyecto</a>
+      </div>
+    </div>
+    <div class="float" aria-hidden="true">
+      <!-- Ilustración original: construcción de identidad digital -->
+      <svg viewBox="0 0 440 420" role="img" aria-label="Ilustración de una identidad digital conectada a distintos canales">
+        <defs>
+          <linearGradient id="hg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#62B6E8"/><stop offset="1" stop-color="#1769AA"/></linearGradient>
+          <linearGradient id="hg2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#39C5D8"/><stop offset="1" stop-color="#247DB5"/></linearGradient>
+        </defs>
+        <circle cx="220" cy="210" r="170" fill="none" stroke="#247DB5" stroke-opacity=".35" stroke-dasharray="3 7"/>
+        <circle cx="220" cy="210" r="115" fill="none" stroke="#39C5D8" stroke-opacity=".3"/>
+        <g stroke="#39C5D8" stroke-opacity=".55" stroke-width="1.5">
+          <line x1="220" y1="210" x2="90" y2="90"/><line x1="220" y1="210" x2="360" y2="85"/>
+          <line x1="220" y1="210" x2="385" y2="250"/><line x1="220" y1="210" x2="300" y2="370"/>
+          <line x1="220" y1="210" x2="70" y2="300"/>
+        </g>
+        <rect x="150" y="135" width="140" height="150" rx="18" fill="#122744" stroke="url(#hg1)" stroke-width="2"/>
+        <circle cx="220" cy="190" r="30" fill="url(#hg1)"/>
+        <path d="M178 262c6-24 24-36 42-36s36 12 42 36" fill="url(#hg1)"/>
+        <rect x="168" y="146" width="40" height="5" rx="2.5" fill="#39C5D8"/>
+        <g font-family="Manrope,Inter,sans-serif" font-weight="800" font-size="12" text-anchor="middle">
+          <g><rect x="58" y="62" width="64" height="40" rx="10" fill="#0B1730" stroke="#247DB5"/><text x="90" y="87" fill="#62B6E8">Perfil</text></g>
+          <g><rect x="318" y="62" width="84" height="40" rx="10" fill="#0B1730" stroke="#247DB5"/><text x="360" y="87" fill="#62B6E8">Contenido</text></g>
+          <g><rect x="335" y="230" width="96" height="40" rx="10" fill="#0B1730" stroke="#39C5D8"/><text x="383" y="255" fill="#39C5D8">Reputación</text></g>
+          <g><rect x="248" y="350" width="104" height="40" rx="10" fill="#0B1730" stroke="#247DB5"/><text x="300" y="375" fill="#62B6E8">Comunidad</text></g>
+          <g><rect x="14" y="280" width="112" height="40" rx="10" fill="#0B1730" stroke="#39C5D8"/><text x="70" y="305" fill="#39C5D8">Propuesta valor</text></g>
+        </g>
+        <rect x="160" y="300" width="120" height="8" rx="4" fill="#122744"/><rect x="160" y="300" width="84" height="8" rx="4" fill="url(#hg2)"/>
+      </svg>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="hero-ind">
+      <div class="kpi"><div class="n">09</div><div class="l">capítulos de investigación</div></div>
+      <div class="kpi"><div class="n">10+</div><div class="l">conceptos fundamentales en el glosario</div></div>
+      <div class="kpi"><div class="n">06</div><div class="l">herramientas interactivas en el laboratorio</div></div>
+      <div class="kpi"><div class="n">01</div><div class="l">encuesta de campo preparada para aplicarse</div></div>
+    </div>
+    <p class="small" style="color:var(--gray);margin-top:12px;position:relative">Estos indicadores describen la organización del sitio; no son resultados de investigación.</p>
+  </div>
+</section>
+
+<!-- ======================= PROYECTO ======================= -->
+<section class="white" id="proyecto">
+  <div class="wrap">
+    <p class="eyebrow">Sobre el proyecto</p>
+    <h2>Un laboratorio para entender la marca personal</h2>
+    <p class="lead">El branding personal suele explicarse con consejos rápidos de redes sociales. Este proyecto toma otro camino: parte de la literatura académica, ordena los conceptos y después los lleva a la práctica con herramientas que el visitante puede usar.</p>
+    <div class="grid g4" style="margin-top:30px">
+      <div class="card accent"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg></div><h4>Investigación</h4><p class="small muted">Revisiones sistemáticas, artículos científicos, libros y fuentes institucionales citadas en APA 7.</p></div>
+      <div class="card accent"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><h4>Estrategia</h4><p class="small muted">Público objetivo, propuesta de valor, storytelling y planificación de contenido.</p></div>
+      <div class="card accent"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h4>Tecnología</h4><p class="small muted">Plataformas, herramientas de creación, inteligencia artificial y analítica digital.</p></div>
+      <div class="card accent"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7 7 .5-5.5 4.5 2 7L12 17l-6.5 4 2-7L2 9.5 9 9z"/></svg></div><h4>Innovación</h4><p class="small muted">Actividades interactivas que funcionan dentro del navegador, sin enviar datos a ningún servidor.</p></div>
+    </div>
+    <div class="callout" style="margin-top:28px"><b>Cómo leer este sitio.</b> Cada bloque lleva una etiqueta: <span class="tag theory">Teoría</span> para conceptos respaldados por fuentes, <span class="tag example">Ejemplo</span> para casos ilustrativos creados con fines didácticos y <span class="tag demo">Demostrativo</span> para datos ficticios que solo sirven para mostrar cómo funciona una herramienta. Ningún dato demostrativo se presenta como resultado real.</div>
+  </div>
+</section>
+
+<!-- ======================= CAPÍTULO 01 ======================= -->
+<section class="light chapter" id="cap01" data-chap="cap01">
+  <div class="wrap">
+    <div class="chap-head reveal"><div class="chap-num">01</div><div><p class="eyebrow">Capítulo 01</p><h2>Introducción y fundamentos</h2><p class="lead">Este capítulo plantea el problema que da origen a la investigación, explica por qué vale la pena estudiarlo y define los objetivos y preguntas que guían el resto del sitio.</p></div></div>
+
+    <div class="sub">
+      <span class="sub-tag">1.1</span><h3>Planteamiento del problema</h3>
+      <div class="grid g2">
+        <div>
+          <p>Hoy casi cualquier persona tiene una presencia en Internet, aunque no la haya construido de forma consciente. Un perfil en LinkedIn, fotos en Instagram, comentarios en Facebook o un video en TikTok forman, en conjunto, una imagen que otros consultan antes de contratar, colaborar o comprar. En México, por ejemplo, la ENDUTIH 2024 estimó 100.2 millones de personas usuarias de Internet, es decir, el 83.1 % de la población de seis años y más <span class="cite">(INEGI, 2025)</span>. Esto significa que la identidad profesional ya no se forma solo en la oficina o en el aula, sino también en la pantalla.</p>
+          <p>La literatura coincide en que el branding personal creció de la mano de los cambios en el trabajo, la expansión de los medios y redes sociales y un mayor individualismo <span class="cite">(Scheidt et al., 2020)</span>. Sin embargo, la investigación sobre el tema sigue fragmentada y con definiciones que compiten entre sí <span class="cite">(Gorbatov et al., 2018)</span>, lo que deja a estudiantes y profesionales sin una guía clara.</p>
+          <p>El problema central es que muchas personas publican sin planificación. Mezclan contenidos personales y profesionales, usan mensajes distintos en cada red y no revisan qué información queda visible. Labrecque et al. (2011) mostraron que los usuarios no siempre controlan la marca que proyectan en línea, porque parte de ella depende de lo que otros publican y de lo que queda guardado con el tiempo.</p>
+        </div>
+        <div>
+          <h4>Diagrama de la problemática</h4>
+          <div class="flow" style="flex-direction:column">
+            <div class="node"><span class="tag">Causa</span><b>Presencia digital no planificada</b><span class="small muted">Se publica por impulso, sin objetivos ni público definido.</span></div>
+            <div class="arrow">↓</div>
+            <div class="node"><span class="tag">Efecto</span><b>Imagen incoherente entre plataformas</b><span class="small muted">Mensajes, fotos y tonos que no coinciden.</span></div>
+            <div class="arrow">↓</div>
+            <div class="node"><span class="tag">Consecuencia</span><b>Menor credibilidad y oportunidades perdidas</b><span class="small muted">La audiencia no entiende qué ofrece la persona.</span></div>
+          </div>
+        </div>
+      </div>
+      <h4 style="margin-top:20px">Desafíos para construir una imagen profesional coherente</h4>
+      <div class="grid g4">
+        <div class="card"><b>Mezcla de públicos</b><p class="small muted">Amigos, familia y reclutadores ven el mismo contenido; Marwick y boyd (2011) llaman a esto <i>colapso de contextos</i>.</p></div>
+        <div class="card"><b>Permanencia</b><p class="small muted">Lo que se publica puede quedar disponible por años y fuera del control del autor.</p></div>
+        <div class="card"><b>Autenticidad</b><p class="small muted">Mostrarse de forma estratégica sin perder la propia personalidad.</p></div>
+        <div class="card"><b>Constancia</b><p class="small muted">Mantener una línea de contenido requiere tiempo y organización.</p></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <span class="sub-tag">1.2</span><h3>Justificación de la investigación</h3>
+      <p>Investigar el branding personal digital tiene sentido porque se trata de un campo que los propios académicos describen como una práctica antigua pero un área de estudio joven <span class="cite">(Scheidt et al., 2020)</span>. Además, la construcción de la identidad profesional en redes sociales se estudia desde varias disciplinas a la vez, como educación, comunicación, medicina y administración <span class="cite">(Kasperiuniene y Zydziunaite, 2019)</span>, por lo que hace falta un material que reúna esas miradas en un solo lugar.</p>
+      <div class="grid g4">
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div><h4>Académica</h4><p class="small muted">Ordena definiciones dispersas y las relaciona con autores verificables.</p></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div><h4>Profesional</h4><p class="small muted">Ayuda a mejorar la empleabilidad, un efecto que ya se estudia en la literatura <span class="cite">(Khedher, 2019)</span>.</p></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3.5 3-6 6-6s6 2.5 6 6M14 20c0-2.5 1.5-4.5 3.5-4.5S21 17.5 21 20"/></svg></div><h4>Social y tecnológica</h4><p class="small muted">Con más personas conectadas, crece la necesidad de cuidar la privacidad y la reputación.</p></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4L19 6"/></svg></div><h4>Beneficios</h4><p class="small muted">Ofrece herramientas prácticas para planificar, medir y corregir la presencia digital.</p></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <span class="sub-tag">1.3</span><h3>Objetivos</h3>
+      <div class="lab">
+        <div class="lab-top"><h4>Panel de objetivos</h4><span class="tag">Propuesta de investigación</span></div>
+        <div class="card" style="margin-bottom:14px"><span class="tag">Objetivo general</span><p style="margin-top:8px;color:#fff;font-weight:600">Analizar cómo las personas construyen, gestionan y posicionan su marca personal en entornos digitales, con base en la literatura académica y en una encuesta aplicada a estudiantes universitarios, para proponer recomendaciones prácticas.</p></div>
+        <div class="grid g2">
+          <div class="card"><b style="color:var(--cyan)">OE1</b> Definir los conceptos de branding personal, marca personal e identidad digital a partir de fuentes académicas.</div>
+          <div class="card"><b style="color:var(--cyan)">OE2</b> Comparar las principales plataformas digitales según su utilidad para el branding personal.</div>
+          <div class="card"><b style="color:var(--cyan)">OE3</b> Identificar estrategias de posicionamiento, comunicación y medición aplicables a perfiles profesionales.</div>
+          <div class="card"><b style="color:var(--cyan)">OE4</b> Explorar, mediante una encuesta, las prácticas de presencia digital de la población estudiada.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <span class="sub-tag">1.4</span><h3>Preguntas de investigación</h3>
+      <p class="quote">¿Cómo construyen y gestionan las personas su marca personal en los entornos digitales, y qué estrategias les permiten posicionarse de forma coherente y profesional?</p>
+      <div class="grid g3">
+        <div class="card"><span class="tag">PS1</span><p style="margin-top:8px">¿Qué diferencia hay entre marca personal y branding personal según la literatura?</p></div>
+        <div class="card"><span class="tag">PS2</span><p style="margin-top:8px">¿Qué plataformas resultan más adecuadas para cada tipo de objetivo profesional?</p></div>
+        <div class="card"><span class="tag">PS3</span><p style="margin-top:8px">¿Qué prácticas de contenido, imagen y reputación reportan los participantes de la encuesta?</p></div>
+      </div>
+      <h4 style="margin-top:26px">Esquema de la estructura de la investigación</h4>
+      <div class="flow">
+        <div class="node"><b>Fundamentos</b><span class="small muted">Cap. 01</span></div><div class="arrow">→</div>
+        <div class="node"><b>Marco teórico</b><span class="small muted">Cap. 02–03</span></div><div class="arrow">→</div>
+        <div class="node"><b>Aplicación</b><span class="small muted">Cap. 04–07</span></div><div class="arrow">→</div>
+        <div class="node"><b>Medición</b><span class="small muted">Cap. 08</span></div><div class="arrow">→</div>
+        <div class="node"><b>Campo y conclusiones</b><span class="small muted">Cap. 09</span></div>
+      </div>
+    </div>
+    <div class="chap-nav"><a href="#inicio">← Inicio</a><a href="#cap02">Capítulo 02 →</a></div>
+  </div>
+</section>
+
+<!-- ======================= CAPÍTULO 02 ======================= -->
+<section class="dark chapter" id="cap02" data-chap="cap02">
+  <div class="wrap">
+    <div class="chap-head reveal"><div class="chap-num">02</div><div><p class="eyebrow">Capítulo 02</p><h2>Conceptualización del branding personal</h2><p class="lead">Antes de hablar de redes sociales conviene aclarar qué es el branding personal, de dónde viene y por qué importa en la vida profesional.</p></div></div>
+
+    <div class="sub">
+      <span class="sub-tag">2.1</span><h3>¿Qué es el branding personal?</h3>
+      <div class="grid g2">
+        <div>
+          <p>Gorbatov et al. (2018) lo definen como un proceso estratégico para crear, posicionar y mantener una impresión positiva de uno mismo. Según los autores, ese proceso se apoya en una combinación única de características individuales que transmite una promesa a una audiencia, por medio de una narrativa y una imagen diferenciadas.</p>
+          <p>Scheidt et al. (2020), por su parte, lo describen como todo el proceso de establecer, mantener y desarrollar la marca humana de una persona. En ambas definiciones se repite una idea: el branding personal no es algo que ocurre solo, sino una gestión intencional.</p>
+          <span class="tag theory">Teoría</span>
+        </div>
+        <div>
+          <h4>Diagrama de componentes</h4>
+          <svg viewBox="0 0 360 260" role="img" aria-label="Componentes del branding personal alrededor de la persona">
+            <circle cx="180" cy="130" r="46" fill="#1769AA"/><text x="180" y="126" text-anchor="middle" fill="#fff" font-family="Manrope" font-weight="800" font-size="14">Persona</text><text x="180" y="144" text-anchor="middle" fill="#cfe6f7" font-size="10" font-family="Inter">valores · talento</text>
+            <g font-family="Inter" font-size="11.5" fill="#EAF1F9" text-anchor="middle">
+              <rect x="20" y="20" width="110" height="44" rx="10" fill="#122744" stroke="#39C5D8"/><text x="75" y="46">Autenticidad</text>
+              <rect x="230" y="20" width="110" height="44" rx="10" fill="#122744" stroke="#39C5D8"/><text x="285" y="46">Diferenciación</text>
+              <rect x="0" y="108" width="100" height="44" rx="10" fill="#122744" stroke="#62B6E8"/><text x="50" y="134">Visibilidad</text>
+              <rect x="260" y="108" width="100" height="44" rx="10" fill="#122744" stroke="#62B6E8"/><text x="310" y="134">Narrativa</text>
+              <rect x="20" y="196" width="110" height="44" rx="10" fill="#122744" stroke="#39C5D8"/><text x="75" y="222">Audiencia</text>
+              <rect x="230" y="196" width="110" height="44" rx="10" fill="#122744" stroke="#39C5D8"/><text x="285" y="222">Reputación</text>
+            </g>
+            <g stroke="#39C5D8" stroke-opacity=".45"><line x1="130" y1="50" x2="150" y2="98"/><line x1="230" y1="50" x2="210" y2="98"/><line x1="100" y1="130" x2="134" y2="130"/><line x1="260" y1="130" x2="226" y2="130"/><line x1="130" y1="210" x2="150" y2="162"/><line x1="230" y1="210" x2="210" y2="162"/></g>
+          </svg>
+          <p class="small" style="color:var(--gray)">Elaboración propia a partir de los ingredientes clave identificados por Scheidt et al. (2020).</p>
+        </div>
+      </div>
+      <div class="grid g3" style="margin-top:14px">
+        <div class="card"><h4>Características</h4><p class="small">Es intencional, se dirige a un público concreto, se construye en el tiempo y depende de la percepción de los demás.</p></div>
+        <div class="card"><h4>Elementos principales</h4><p class="small">Personalidad y autenticidad, diferenciación, visibilidad, identidad narrativa, redes sociales y relación con otros actores <span class="cite">(Scheidt et al., 2020)</span>.</p></div>
+        <div class="card"><h4>Principios</h4><p class="small">Coherencia entre lo que se dice y se hace, una promesa de valor clara y una conducta ética al mostrarse <span class="cite">(Gorbatov et al., 2018)</span>.</p></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <span class="sub-tag">2.2</span><h3>Diferencia entre marca personal y branding personal</h3>
+      <p>Aunque en el habla cotidiana se usan como sinónimos, la literatura los separa. La marca personal es el resultado, es decir, la percepción que otros tienen de una persona. El branding personal, en cambio, es el proceso estratégico que se sigue para influir en esa percepción. Scheidt et al. (2020) incluso proponen hablar de <i>marca humana</i> como término general para el resultado, porque reconocen que los términos se mezclan con frecuencia.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Criterio</th><th>Marca personal</th><th>Branding personal</th></tr></thead>
+        <tbody>
+          <tr><td><b>Naturaleza</b></td><td>Resultado o percepción</td><td>Proceso estratégico</td></tr>
+          <tr><td><b>Dónde ocurre</b></td><td>En la mente de la audiencia</td><td>En las acciones de la persona</td></tr>
+          <tr><td><b>Control</b></td><td>Parcial: depende de otros</td><td>Alto: se planifica y ejecuta</td></tr>
+          <tr><td><b>Pregunta clave</b></td><td>¿Qué piensan de mí?</td><td>¿Qué hago para que me reconozcan por lo que ofrezco?</td></tr>
+          <tr><td><b>Ejemplo</b></td><td>“Es la experta en datos del equipo”</td><td>Publicar análisis, dar charlas y cuidar su perfil en LinkedIn</td></tr>
+        </tbody>
+      </table></div>
+      <p>La relación entre ambos es circular: el branding personal produce una marca personal, y la manera en que la audiencia la percibe sirve como retroalimentación para ajustar el proceso.</p>
+    </div>
+
+    <div class="sub">
+      <span class="sub-tag">2.3</span><h3>Antecedentes y evolución</h3>
+      <div class="timeline">
+        <div class="tl-item"><span class="tl-year">Antigüedad</span><h4>La reputación como capital</h4><p class="small">Scheidt et al. (2020) recuerdan que la promoción de individuos es muy antigua y mencionan a Alejandro Magno como un ejemplo temprano de celebridad.</p></div>
+        <div class="tl-item"><span class="tl-year">Siglo XVIII</span><h4>El nombre del artista define el precio</h4><p class="small">Los mismos autores citan registros de subastas en los que el valor de las obras dependía de la reputación del artista.</p></div>
+        <div class="tl-item"><span class="tl-year">1959</span><h4>La presentación de la persona</h4><p class="small">Goffman publica <i>The Presentation of Self in Everyday Life</i>, base teórica de la gestión de impresiones.</p></div>
+        <div class="tl-item"><span class="tl-year">1997</span><h4>“The Brand Called You”</h4><p class="small">Tom Peters publica en <i>Fast Company</i> el artículo al que se atribuye el término moderno de personal branding, aunque sin dar una definición formal <span class="cite">(Peters, 1997; Scheidt et al., 2020)</span>.</p></div>
+        <div class="tl-item"><span class="tl-year">2003</span><h4>Primeros estudios empíricos</h4><p class="small">Schau y Gilly (2003) analizan la autopresentación en páginas web personales; se consideran uno de los primeros trabajos científicos sobre marcas humanas.</p></div>
+        <div class="tl-item"><span class="tl-year">2008</span><h4>El concepto llega al mundo hispanohablante</h4><p class="small">Andrés Pérez Ortega publica <i>Marca personal</i> (ESIC), uno de los libros pioneros en español.</p></div>
+        <div class="tl-item"><span class="tl-year">2011–hoy</span><h4>Branding personal en línea</h4><p class="small">Labrecque et al. (2011) estudian los procesos y retos de la marca personal en Internet; desde mediados de los 2000 la producción académica crece de forma notable <span class="cite">(Scheidt et al., 2020)</span>.</p></div>
+      </div>
+      <p>La influencia de Internet y las redes sociales cambió el alcance del concepto. Lo que antes era una estrategia para ejecutivos o celebridades se volvió accesible para cualquier estudiante con un teléfono, aunque también aumentaron los riesgos de exposición.</p>
+    </div>
+
+    <div class="sub">
+      <span class="sub-tag">2.4</span><h3>Importancia en el ámbito profesional</h3>
+      <div class="grid g3">
+        <div class="card"><h4>Oportunidades laborales</h4><p class="small">Khedher (2019) propone un marco que explica cómo el branding personal puede convertirse en empleabilidad.</p></div>
+        <div class="card"><h4>Diferenciación</h4><p class="small">Ayuda a que una persona no compita solo por su título, sino por lo que la hace distinta.</p></div>
+        <div class="card"><h4>Credibilidad y reconocimiento</h4><p class="small">Una trayectoria visible y coherente genera confianza en clientes y empleadores.</p></div>
+        <div class="card"><h4>Networking</h4><p class="small">Facilita conectar con colegas, mentores y comunidades del mismo campo.</p></div>
+        <div class="card"><h4>Emprendimiento</h4><p class="small">Para quien emprende, su nombre suele ser la primera marca del negocio.</p></div>
+        <div class="card"><h4>Desarrollo profesional</h4><p class="small">Gorbatov et al. (2018) lo estudian como una actividad de carrera dentro del comportamiento organizacional.</p></div>
+      </div>
+      <div class="callout warn"><b>Una aclaración importante.</b> Popularidad no es lo mismo que marca personal profesional. Una cuenta con muchos seguidores puede tener poca credibilidad, y un perfil con audiencia pequeña puede ser muy influyente en su especialidad.</div>
+    </div>
+    <div class="chap-nav"><a href="#cap01">← Capítulo 01</a><a href="#cap03">Capítulo 03 →</a></div>
+  </div>
+</section>
+
+<!-- ======================= CAPÍTULO 03 ======================= -->
+<section class="white chapter" id="cap03" data-chap="cap03">
+  <div class="wrap">
+    <div class="chap-head reveal"><div class="chap-num">03</div><div><p class="eyebrow">Capítulo 03</p><h2>Branding personal digital</h2><p class="lead">Internet no inventó la marca personal, pero cambió sus reglas: ahora la identidad se construye en público, deja rastro y se mide.</p></div></div>
+
+    <div class="sub">
+      <span class="sub-tag">3.1</span><h3>Concepto y características</h3>
+      <p>El branding personal digital es la aplicación de ese proceso estratégico en entornos en línea: perfiles, contenidos, interacciones y resultados de búsqueda. Labrecque et al. (2011) explican que en Internet la marca personal se forma tanto con lo que la persona publica como con la información que otros generan sobre ella, por lo que el control nunca es total.</p>
+      <div class="grid g4">
+        <div class="card"><b>Visible</b><p class="small muted">Cualquiera puede consultarla desde un buscador.</p></div>
+        <div class="card"><b>Interactiva</b><p class="small muted">La audiencia responde, comparte y comenta.</p></div>
+        <div class="card"><b>Medible</b><p class="small muted">Las plataformas ofrecen métricas de alcance y participación.</p></div>
+        <div class="card"><b>Persistente</b><p class="small muted">El contenido permanece y puede reaparecer.</p></div>
+      </div>
+      <p style="margin-top:18px">La <b>identidad</b> es quién es la persona (valores, habilidades, historia); la <b>presencia digital</b> es la forma en que esa identidad aparece en línea. Cuando ambas coinciden, la marca se percibe como auténtica.</p>
+    </div>
+
+    <div class="sub">
+      <span class="sub-tag">3.2</span><h3>Evolución de la marca personal en Internet</h3>
+      <div class="tl-h">
+        <div class="st"><span class="tl-year">1990s</span><h4>Web 1.0</h4><p class="small muted">Páginas estáticas y personales; el usuario lee más de lo que publica. Schau y Gilly (2003) estudian este entorno.</p></div>
+        <div class="st"><span class="tl-year">2004–2005</span><h4>Web 2.0</h4><p class="small muted">O’Reilly (2005) describe una web participativa donde los usuarios crean contenido.</p></div>
+        <div class="st"><span class="tl-year">2003–2010</span><h4>Redes sociales</h4><p class="small muted">Surgen LinkedIn (2003), Facebook (2004), YouTube (2005) e Instagram (2010).</p></div>
+        <div class="st"><span class="tl-year">2010s</span><h4>Plataformas de creadores</h4><p class="small muted">El video corto y los algoritmos de recomendación, como en TikTok, cambian el descubrimiento.</p></div>
+        <div class="st"><span class="tl-year">2020s</span><h4>Entorno actual</h4><p class="small muted">Contenido multiplataforma, analítica integrada e IA generativa como apoyo creativo.</p></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <span class="sub-tag">3.3</span><h3>Diferencias entre branding tradicional y digital</h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Aspecto</th><th>Tradicional</th><th>Digital</th></tr></thead>
+        <tbody>
+          <tr><td><b>Medios</b></td><td>Currículum impreso, eventos, prensa, recomendaciones</td><td>Perfiles, blogs, redes, video, buscadores</td></tr>
+          <tr><td><b>Alcance</b></td><td>Local y limitado al círculo cercano</td><td>Potencialmente global</td></tr>
+          <tr><td><b>Interacción</b></td><td>Lenta y presencial</td><td>Inmediata y pública</td></tr>
+          <tr><td><b>Control de la información</b></td><td>Mayor control sobre lo que se comparte</td><td>Control parcial: otros también publican sobre ti</td></tr>
+          <tr><td><b>Medición</b></td><td>Difícil, basada en percepciones</td><td>Métricas de alcance, interacción y tráfico</td></tr>
+          <tr><td><b>Retroalimentación</b></td><td>Esporádica</td><td>Continua, en comentarios y reacciones</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="sub">
+      <span class="sub-tag">3.4</span><h3>Huella e identidad digital</h3>
+      <div class="grid g2">
+        <div>
+          <p>La <b>identidad digital</b> es el conjunto de datos, perfiles y contenidos que representan a una persona en Internet. La <b>huella digital</b> es el rastro que esa actividad deja. Se habla de huella <b>activa</b> cuando la persona comparte algo de forma voluntaria (una publicación, un comentario) y de huella <b>pasiva</b> cuando los datos se recogen sin una acción directa (historial de navegación, ubicación, etiquetas de otros).</p>
+          <p>La suma de ambas alimenta la <b>reputación en línea</b>. Por eso la <b>privacidad</b> forma parte del branding: elegir qué mostrar también es una decisión de marca. A esto se agrega la <b>permanencia</b>: capturas de pantalla, archivos y buscadores pueden conservar información aunque el autor la borre.</p>
+          <div class="callout"><b>Para reflexionar.</b> Antes de publicar, conviene hacerse tres preguntas: ¿me sentiría cómodo si un reclutador viera esto?, ¿esto apoya lo que quiero transmitir?, ¿estoy revelando datos de otras personas sin su permiso?</div>
+        </div>
+        <div>
+          <svg viewBox="0 0 380 300" role="img" aria-label="Diagrama de identidad digital con huella activa y pasiva">
+            <rect x="120" y="110" width="140" height="80" rx="14" fill="#0B1730"/><text x="190" y="146" text-anchor="middle" fill="#fff" font-family="Manrope" font-weight="800" font-size="14">Identidad</text><text x="190" y="166" text-anchor="middle" fill="#62B6E8" font-family="Manrope" font-weight="800" font-size="14">digital</text>
+            <rect x="10" y="20" width="150" height="70" rx="12" fill="#E7F3FB" stroke="#1769AA"/><text x="85" y="48" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="13" fill="#0B1730">Huella activa</text><text x="85" y="68" text-anchor="middle" font-family="Inter" font-size="10.5" fill="#3A4B66">posts · perfil · comentarios</text>
+            <rect x="220" y="20" width="150" height="70" rx="12" fill="#E5F8FA" stroke="#39C5D8"/><text x="295" y="48" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="13" fill="#0B1730">Huella pasiva</text><text x="295" y="68" text-anchor="middle" font-family="Inter" font-size="10.5" fill="#3A4B66">cookies · etiquetas · ubicación</text>
+            <rect x="10" y="215" width="150" height="70" rx="12" fill="#F3F7FB" stroke="#247DB5"/><text x="85" y="243" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="13" fill="#0B1730">Reputación</text><text x="85" y="263" text-anchor="middle" font-family="Inter" font-size="10.5" fill="#3A4B66">percepción de otros</text>
+            <rect x="220" y="215" width="150" height="70" rx="12" fill="#F3F7FB" stroke="#247DB5"/><text x="295" y="243" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="13" fill="#0B1730">Privacidad</text><text x="295" y="263" text-anchor="middle" font-family="Inter" font-size="10.5" fill="#3A4B66">qué decido mostrar</text>
+            <g stroke="#247DB5" stroke-width="2" marker-end="url(#ar)"><line x1="120" y1="90" x2="150" y2="110"/><line x1="260" y1="90" x2="230" y2="110"/><line x1="150" y1="190" x2="120" y2="215"/><line x1="230" y1="190" x2="260" y2="215"/></g>
+            <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#247DB5"/></marker></defs>
+          </svg>
+        </div>
+      </div>
+      <h4>Ejemplos ilustrativos de presencia digital</h4>
+      <div class="grid g3">
+        <div class="card"><span class="tag example">Ejemplo</span><p class="small" style="margin-top:8px"><b>Estudiante de contaduría</b> con LinkedIn actualizado, publicaciones sobre reformas fiscales y foto profesional: presencia planificada.</p></div>
+        <div class="card"><span class="tag example">Ejemplo</span><p class="small" style="margin-top:8px"><b>Diseñadora</b> que usa Instagram como portafolio y Behance para proyectos completos: presencia coherente con su oficio.</p></div>
+        <div class="card"><span class="tag example">Ejemplo</span><p class="small" style="margin-top:8px"><b>Programador</b> con un repositorio activo pero un perfil público con comentarios ofensivos antiguos: huella que contradice su marca.</p></div>
+      </div>
+      <p class="small muted" style="margin-top:10px">Casos ficticios creados con fines didácticos.</p>
+    </div>
+    <div class="chap-nav"><a href="#cap02">← Capítulo 02</a><a href="#cap04">Capítulo 04 →</a></div>
+  </div>
+</section>
+
+<!-- ======================= CAPÍTULO 04 ======================= -->
+<section class="dark2 chapter" id="cap04" data-chap="cap04">
+  <div class="wrap">
+    <div class="chap-head reveal"><div class="chap-num">04</div><div><p class="eyebrow">Capítulo 04</p><h2>Plataformas y canales digitales</h2><p class="lead">Cada red social tiene una lógica distinta. Elegir bien dónde estar es una decisión estratégica, no una obligación de estar en todas.</p></div></div>
+    <p>Las descripciones de este capítulo se basan en la función declarada por cada plataforma y en su uso común para fines profesionales. Las ventajas y desventajas son un análisis propio con fines académicos; las funciones y políticas pueden cambiar, por lo que conviene revisar los enlaces oficiales.</p>
+
+    <div class="sub">
+      <span class="sub-tag">4.1</span><h3>LinkedIn</h3>
+      <div class="grid g2">
+        <div>
+          <p><b>Características.</b> Es una red social profesional lanzada públicamente el 5 de mayo de 2003; su misión declarada es conectar a los profesionales del mundo para hacerlos más productivos y exitosos <span class="cite">(LinkedIn, s. f.)</span>. Está centrada en la trayectoria laboral, la formación y las conexiones de trabajo. Su perfil funciona como un currículum público y ampliado.</p>
+          <p><b>Aplicaciones profesionales.</b> Búsqueda de empleo, reclutamiento, publicación de artículos especializados y visibilidad ante empresas del sector.</p>
+          <p><b>Construcción de perfil.</b> Foto profesional, titular que explique qué haces y para quién, un apartado “Acerca de” con tu propuesta de valor, experiencia con logros concretos y recomendaciones de colegas.</p>
+          <p><b>Networking.</b> Conectar con compañeros, profesores y profesionales del área, participar en grupos y comentar publicaciones con aportes reales.</p>
+          <div class="grid g2"><div class="card"><b style="color:#6fdcae">Ventajas</b><p class="small">Público profesional, alta credibilidad, orientado a oportunidades laborales.</p></div><div class="card"><b style="color:#f2a19c">Desventajas</b><p class="small">Tono más formal, alcance orgánico variable y menor espacio para la creatividad visual.</p></div></div>
+          <p style="margin-top:12px"><a href="https://www.linkedin.com/" target="_blank" rel="noopener">Sitio oficial de LinkedIn ↗</a></p>
+        </div>
+        <div>
+          <div class="mock" aria-label="Mockup de perfil profesional ficticio">
+            <div class="cover"></div>
+            <div class="bd"><div class="av">AR</div><div class="nm">Ana Ruiz · Perfil ficticio</div><div class="hl">Analista de datos junior | Ayudo a pymes a tomar decisiones con información | Estudiante de Informática Administrativa</div><div class="meta"><span>📍 Morelia</span><span>500+ contactos</span></div>
+            <div style="margin-top:12px;padding:10px;border-radius:10px;background:var(--bg);font-size:.8rem"><b>Acerca de</b><br>Me interesa traducir datos en decisiones claras para negocios pequeños…</div></div>
+          </div>
+          <p class="small" style="color:var(--gray);margin-top:8px">Mockup ilustrativo; la persona no existe.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <span class="sub-tag">4.2</span><h3>Instagram</h3>
+      <div class="grid g2">
+        <div>
+          <div class="mock" style="max-width:360px">
+            <div class="bd" style="padding-top:16px"><div class="row"><div class="av" style="margin:0;width:54px;height:54px">LM</div><div><div class="nm" style="margin:0">@luis.disena · ficticio</div><div class="hl">Diseño de identidad para marcas locales ✦ Portafolio y procesos</div></div></div>
+            <div class="ig-grid"><div style="background:#0B1730"></div><div style="background:#1769AA"></div><div style="background:#62B6E8"></div><div style="background:#39C5D8"></div><div style="background:#122744"></div><div style="background:#247DB5"></div></div></div>
+          </div>
+          <p class="small" style="color:var(--gray);margin-top:8px">Una cuadrícula con paleta constante comunica identidad visual a primera vista.</p>
+        </div>
+        <div>
+          <p><b>Identidad visual.</b> Al ser una red centrada en la imagen, la coherencia de colores, encuadres y estilo fotográfico define buena parte de la marca.</p>
+          <p><b>Contenido multimedia.</b> Publicaciones, carruseles, historias y videos cortos (Reels) permiten combinar explicación y estética.</p>
+          <p><b>Posicionamiento.</b> La biografía, los destacados y el uso de palabras clave ayudan a que el perfil se entienda en segundos.</p>
+          <p><b>Construcción de comunidad.</b> Responder mensajes y comentarios, y mostrar procesos detrás del trabajo, genera cercanía.</p>
+          <div class="grid g2"><div class="card"><b style="color:#6fdcae">Ventajas</b><p class="small">Ideal para portafolios visuales, gran variedad de formatos y cercanía con la audiencia.</p></div><div class="card"><b style="color:#f2a19c">Desventajas</b><p class="small">Exige constancia visual, puede premiar lo estético sobre lo profundo y mezcla fácilmente lo personal.</p></div></div>
+          <p style="margin-top:12px"><a href="https://www.instagram.com/" target="_blank" rel="noopener">Sitio oficial de Instagram ↗</a></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <span class="sub-tag">4.3</span><h3>TikTok</h3>
+      <div class="grid g3">
+        <div class="card"><h4>Contenido audiovisual</h4><p class="small">Videos verticales cortos, con música, texto en pantalla y edición rápida.</p></div>
+        <div class="card"><h4>Alcance y descubrimiento</h4><p class="small">Su feed “Para ti” ordena los videos según las interacciones de cada usuario y la información del video; TikTok afirma que el número de seguidores no es un factor directo de recomendación <span class="cite">(TikTok, 2020)</span>, lo que permite llegar a personas nuevas.</p></div>
+        <div class="card"><h4>Storytelling</h4><p class="small">Funciona bien contar una idea en poco tiempo: un problema, un aprendizaje y una conclusión.</p></div>
+        <div class="card"><h4>Construcción de audiencia</h4><p class="small">Las series temáticas (“Excel en 30 segundos”, por ejemplo) ayudan a que el público vuelva.</p></div>
+        <div class="card"><b style="color:#6fdcae">Ventajas</b><p class="small">Gran potencial de alcance, creatividad y formato accesible desde el celular.</p></div>
+        <div class="card"><b style="color:#f2a19c">Desventajas</b><p class="small">Alcance inestable, tendencias pasajeras y percepción menos formal en algunos sectores.</p></div>
+      </div>
+      <p style="margin-top:12px"><a href="https://www.tiktok.com/" target="_blank" rel="noopener">Sitio oficial de TikTok ↗</a></p>
+    </div>
+
+    <div class="sub">
+      <span class="sub-tag">4.4</span><h3>Facebook, YouTube y otras plataformas</h3>
+      <div class="grid g3">
+        <div class="card"><div class="row" style="margin-bottom:8px"><span class="pbadge" style="background:#1769AA">Fb</span><h4 style="margin:0">Facebook</h4></div><p class="small"><b>Características:</b> páginas, grupos y eventos. <b>Audiencia:</b> amplia y diversa en edad. <b>Oportunidad:</b> comunidades locales y grupos temáticos. <b>Ventaja:</b> alcance comunitario. <b>Desventaja:</b> mezcla de vida personal y profesional.</p><a href="https://www.facebook.com/" target="_blank" rel="noopener">facebook.com ↗</a></div>
+        <div class="card"><div class="row" style="margin-bottom:8px"><span class="pbadge" style="background:#247DB5">Yt</span><h4 style="margin:0">YouTube</h4></div><p class="small"><b>Características:</b> video largo y corto, buscable. <b>Audiencia:</b> personas que buscan aprender. <b>Oportunidad:</b> tutoriales y divulgación que siguen siendo encontrados con el tiempo. <b>Ventaja:</b> autoridad y permanencia. <b>Desventaja:</b> alta inversión de producción.</p><a href="https://www.youtube.com/" target="_blank" rel="noopener">youtube.com ↗</a></div>
+        <div class="card"><div class="row" style="margin-bottom:8px"><span class="pbadge" style="background:#122744;border:1px solid #39C5D8">+</span><h4 style="margin:0">Otras</h4></div><p class="small"><b>Behance</b> para portafolios creativos, <b>GitHub</b> para proyectos de programación y un <b>sitio web propio</b> como centro que reúne todo. <b>Ventaja:</b> especialización. <b>Desventaja:</b> públicos más pequeños.</p><a href="https://www.behance.net/" target="_blank" rel="noopener">behance.net ↗</a> · <a href="https://github.com/" target="_blank" rel="noopener">github.com ↗</a></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <span class="sub-tag">4.5</span><h3>Comparación de plataformas</h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Plataforma</th><th>Objetivo principal</th><th>Tipo de contenido</th><th>Público</th><th>Ventajas</th><th>Desventajas</th><th>Aplicación al branding personal</th></tr></thead>
+        <tbody>
+          <tr><td><b>LinkedIn</b></td><td>Red profesional</td><td>Texto, artículos, documentos, video</td><td>Profesionales, reclutadores, empresas</td><td>Credibilidad, empleo</td><td>Formalidad, alcance variable</td><td>Perfil profesional y liderazgo de opinión</td></tr>
+          <tr><td><b>Instagram</b></td><td>Compartir imagen y video</td><td>Fotos, carruseles, Reels, historias</td><td>Público general, joven y creativo</td><td>Identidad visual, cercanía</td><td>Constancia visual exigente</td><td>Portafolio visual y comunidad</td></tr>
+          <tr><td><b>TikTok</b></td><td>Entretenimiento y descubrimiento</td><td>Video vertical corto</td><td>Mayormente joven, intereses diversos</td><td>Alcance y creatividad</td><td>Alcance inestable</td><td>Divulgación breve y storytelling</td></tr>
+          <tr><td><b>Facebook</b></td><td>Conexión social y comunidades</td><td>Publicaciones, grupos, eventos</td><td>Amplio y multigeneracional</td><td>Comunidades locales</td><td>Mezcla personal–profesional</td><td>Grupos temáticos y negocio local</td></tr>
+          <tr><td><b>YouTube</b></td><td>Video buscable</td><td>Video largo, Shorts, directos</td><td>Personas que buscan aprender</td><td>Permanencia y autoridad</td><td>Producción costosa</td><td>Tutoriales y divulgación experta</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small" style="color:var(--gray)">Análisis propio con fines académicos. Usa el <a href="#lab-comparador">comparador interactivo</a> para contrastar dos plataformas a la vez.</p>
+    </div>
+    <div class="chap-nav"><a href="#cap03">← Capítulo 03</a><a href="#cap05">Capítulo 05 →</a></div>
+  </div>
+</section>
+
+<!-- ======================= CAPÍTULO 05 ======================= -->
+<section class="light chapter" id="cap05" data-chap="cap05">
+  <div class="wrap">
+    <div class="chap-head reveal"><div class="chap-num">05</div><div><p class="eyebrow">Capítulo 05</p><h2>Estrategias de posicionamiento</h2><p class="lead">Posicionarse es ocupar un lugar claro en la mente de una audiencia concreta. Para lograrlo hay que saber a quién se habla, qué se ofrece y cómo se cuenta.</p></div></div>
+
+    <div class="sub">
+      <span class="sub-tag">5.1</span><h3>Identificación del público objetivo</h3>
+      <p>Gorbatov et al. (2018) señalan que el branding personal transmite una promesa a una <i>audiencia objetivo</i>. Por eso el primer paso es segmentar: dividir al público posible en grupos con rasgos comunes (edad, sector, nivel de experiencia, intereses) y elegir a cuál dirigirse primero. Después se analizan sus necesidades: qué problemas tiene, qué información busca y en qué plataformas pasa su tiempo.</p>
+      <div class="grid g2">
+        <div class="card">
+          <h4>Mapa de público objetivo</h4>
+          <svg viewBox="0 0 320 240" role="img" aria-label="Mapa de público con tres anillos: primario, secundario y periférico">
+            <circle cx="160" cy="120" r="110" fill="#E7F0F8"/><circle cx="160" cy="120" r="74" fill="#CFE6F7"/><circle cx="160" cy="120" r="38" fill="#1769AA"/>
+            <text x="160" y="124" text-anchor="middle" fill="#fff" font-family="Manrope" font-weight="800" font-size="11">Primario</text>
+            <text x="160" y="66" text-anchor="middle" fill="#0B1730" font-family="Manrope" font-weight="700" font-size="11">Secundario</text>
+            <text x="160" y="24" text-anchor="middle" fill="#3A4B66" font-family="Manrope" font-weight="700" font-size="11">Periférico</text>
+            <text x="160" y="186" text-anchor="middle" fill="#0B1730" font-family="Inter" font-size="9.5">Ej.: dueños de pymes → colegas del área → público general</text>
+          </svg>
+        </div>
+        <div class="card">
+          <span class="tag example">Ejemplo de buyer persona</span>
+          <div class="row" style="margin:12px 0"><span class="pbadge" style="background:#0B1730">MG</span><div><b>Marta, 38 años</b><br><span class="small muted">Dueña de una papelería en Morelia (ficticia)</span></div></div>
+          <p class="small"><b>Necesidad:</b> organizar inventario y ventas sin contratar un sistema caro.<br><b>Intereses:</b> consejos prácticos, herramientas gratuitas.<br><b>Dónde está:</b> Facebook y WhatsApp.<br><b>Qué espera de una marca personal:</b> explicaciones sencillas y confianza.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <span class="sub-tag">5.2</span><h3>Propuesta de valor personal</h3>
+      <p>La propuesta de valor es la respuesta breve a la pregunta “¿por qué alguien debería elegirte a ti?”. Se construye cruzando tres elementos: las <b>fortalezas</b> propias, los <b>conocimientos y habilidades</b> que se pueden demostrar y los <b>beneficios</b> que recibe la audiencia. Cuando una de las tres falta, la propuesta pierde fuerza: sin beneficios es un listado de virtudes, y sin habilidades demostrables es solo una promesa.</p>
+      <div class="grid g2">
+        <svg viewBox="0 0 320 250" role="img" aria-label="Diagrama de Venn de la propuesta de valor">
+          <circle cx="120" cy="95" r="72" fill="#1769AA" fill-opacity=".35"/><circle cx="200" cy="95" r="72" fill="#39C5D8" fill-opacity=".35"/><circle cx="160" cy="160" r="72" fill="#247DB5" fill-opacity=".35"/>
+          <g font-family="Manrope" font-weight="700" font-size="11.5" fill="#0B1730" text-anchor="middle"><text x="95" y="80">Fortalezas</text><text x="225" y="80">Habilidades</text><text x="160" y="210">Beneficios</text></g>
+          <text x="160" y="122" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="11" fill="#0B1730">PROPUESTA</text>
+        </svg>
+        <div class="card">
+          <h4>Fórmula práctica</h4>
+          <p class="quote" style="font-size:1rem">Ayudo a <u>[público]</u> a <u>[resultado]</u> mediante <u>[habilidad o método]</u>, porque <u>[fortaleza o diferencia]</u>.</p>
+          <p class="small"><span class="tag example">Ejemplo</span> “Ayudo a pequeños comercios a controlar su inventario mediante hojas de cálculo automatizadas, porque combino la informática con la administración”.</p>
+          <p class="small">Puedes construir la tuya en el <a href="#lab-simulador">simulador de identidad</a>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <span class="sub-tag">5.3</span><h3>Diferenciación y posicionamiento</h3>
+      <p>La diferenciación es uno de los ingredientes clave que identifican Scheidt et al. (2020). Una <b>ventaja competitiva</b> personal puede venir de una combinación poco común de conocimientos, de una especialidad muy concreta o de una forma propia de explicar las cosas. Esa <b>identidad diferenciadora</b> se convierte en <b>posicionamiento profesional</b> cuando la audiencia la asocia de forma estable con la persona. Al final, lo que cuenta es la <b>percepción de la audiencia</b>, no lo que uno cree de sí mismo; por eso conviene preguntar a otros cómo nos describen.</p>
+      <div class="grid g4">
+        <div class="card"><b>Nicho</b><p class="small muted">“Finanzas personales para estudiantes”, no solo “finanzas”.</p></div>
+        <div class="card"><b>Combinación</b><p class="small muted">Diseño + programación, contabilidad + tecnología.</p></div>
+        <div class="card"><b>Estilo</b><p class="small muted">Una forma reconocible de explicar o presentar.</p></div>
+        <div class="card"><b>Evidencia</b><p class="small muted">Proyectos, certificaciones y testimonios reales.</p></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <span class="sub-tag">5.4</span><h3>Storytelling</h3>
+      <div class="grid g2">
+        <div>
+          <p>El storytelling es el uso de historias para comunicar una idea. En la marca personal se relaciona con la <b>identidad narrativa</b>, otro de los ingredientes señalados por Scheidt et al. (2020): la persona organiza su trayectoria como un relato con sentido. Gorbatov et al. (2018) también incluyen una <i>narrativa diferenciada</i> en su definición.</p>
+          <p>Una historia funciona porque genera <b>comunicación emocional</b>: el público recuerda mejor un reto superado que una lista de habilidades. Para <b>construirla</b> basta una estructura simple (situación, conflicto, acción, aprendizaje). En <b>medios digitales</b> se adapta al formato: un hilo en LinkedIn, un carrusel en Instagram o un video de un minuto en TikTok.</p>
+        </div>
+        <div class="card">
+          <span class="tag example">Ejemplo de storytelling</span>
+          <div class="timeline" style="margin-top:14px">
+            <div class="tl-item"><span class="tl-year">Situación</span><p class="small">En mi primer servicio social, la empresa llevaba su inventario en libretas.</p></div>
+            <div class="tl-item"><span class="tl-year">Conflicto</span><p class="small">Cada mes se perdían productos y nadie sabía por qué.</p></div>
+            <div class="tl-item"><span class="tl-year">Acción</span><p class="small">Diseñé una hoja de cálculo con alertas de existencias mínimas.</p></div>
+            <div class="tl-item"><span class="tl-year">Aprendizaje</span><p class="small">Entendí que la tecnología sirve cuando resuelve un problema concreto.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <span class="sub-tag">5.5</span><h3>Estrategias de contenido</h3>
+      <p>Una estrategia de contenido define <b>qué</b> se publica, <b>cuándo</b> y <b>para qué</b>. Los <b>pilares de contenido</b> son de tres a cinco temas fijos que reflejan la propuesta de valor. Sobre ellos se eligen <b>tipos de publicación</b> (educativa, de experiencia, de opinión, de comunidad) y se organizan en un <b>calendario editorial</b>. La <b>frecuencia</b> debe ser realista; es preferible publicar una vez por semana durante un año que diario durante dos semanas, porque la <b>consistencia</b> es lo que permite que la audiencia reconozca la marca y se forme una <b>comunidad</b>.</p>
+      <div class="grid g4">
+        <div class="card accent"><b>Educar</b><p class="small muted">Tutoriales, guías, explicaciones.</p></div>
+        <div class="card accent"><b>Mostrar</b><p class="small muted">Proyectos, procesos y resultados.</p></div>
+        <div class="card accent"><b>Opinar</b><p class="small muted">Análisis de noticias del sector.</p></div>
+        <div class="card accent"><b>Conectar</b><p class="small muted">Preguntas, agradecimientos, colaboraciones.</p></div>
+      </div>
+      <p style="margin-top:16px">Organiza tu propio plan en el <a href="#lab-planificador">calendario editorial interactivo</a> del laboratorio.</p>
+    </div>
+    <div class="chap-nav"><a href="#cap04">← Capítulo 04</a><a href="#cap06">Capítulo 06 →</a></div>
+  </div>
+</section>
+
+<!-- ======================= CAPÍTULO 06 ======================= -->
+<section class="white chapter" id="cap06" data-chap="cap06">
+  <div class="wrap">
+    <div class="chap-head reveal"><div class="chap-num">06</div><div><p class="eyebrow">Capítulo 06</p><h2>Imagen y comunicación digital</h2><p class="lead">La marca personal se percibe por lo que se ve, lo que se dice y la forma de decirlo. Cuando estas tres cosas coinciden, la imagen resulta confiable.</p></div></div>
+
+    <div class="sub">
+      <span class="sub-tag">6.1</span><h3>Identidad visual</h3>
+      <p>La identidad visual reúne los elementos gráficos que hacen reconocible a una persona. No todos necesitan un <b>logotipo</b>, pero sí conviene definir unos pocos <b>colores</b>, una o dos <b>tipografías</b>, un estilo de <b>fotografía</b> (luz, fondo, encuadre) y algunos <b>elementos gráficos</b> repetidos. La clave es la <b>consistencia visual</b>: usar lo mismo en todos los perfiles para que la audiencia identifique el contenido sin leer el nombre.</p>
+      <h4>Moodboards de ejemplo</h4>
+      <div class="grid g3">
+        <div class="card"><span class="tag example">Tecnológico</span><div class="grid" style="grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0"><div class="swatch" style="background:#0B1730">0B1730</div><div class="swatch" style="background:#1769AA">1769AA</div><div class="swatch" style="background:#39C5D8;color:#0B1730">39C5D8</div><div class="swatch" style="background:#F3F7FB;color:#0B1730;border:1px solid var(--line)">F3F7FB</div></div><p class="small muted">Sans serif geométrica, fotos con fondo neutro, iconos lineales.</p></div>
+        <div class="card"><span class="tag example">Editorial</span><div class="grid" style="grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0"><div class="swatch" style="background:#1D2A3A">1D2A3A</div><div class="swatch" style="background:#5B7083">5B7083</div><div class="swatch" style="background:#C9B79C;color:#1D2A3A">C9B79C</div><div class="swatch" style="background:#FAF7F2;color:#1D2A3A;border:1px solid var(--line)">FAF7F2</div></div><p class="small muted">Serif para títulos, mucho espacio en blanco, fotografía en tonos cálidos.</p></div>
+        <div class="card"><span class="tag example">Creativo</span><div class="grid" style="grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0"><div class="swatch" style="background:#123B5C">123B5C</div><div class="swatch" style="background:#2BA8A0">2BA8A0</div><div class="swatch" style="background:#F2B134;color:#123B5C">F2B134</div><div class="swatch" style="background:#FFFFFF;color:#123B5C;border:1px solid var(--line)">FFFFFF</div></div><p class="small muted">Tipografía con personalidad, ilustraciones propias, colores de contraste.</p></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <span class="sub-tag">6.2</span><h3>Comunicación verbal y no verbal</h3>
+      <div class="grid g3">
+        <div class="card"><h4>Verbal</h4><p class="small">El <b>lenguaje</b> y la <b>expresión escrita</b>: ortografía, claridad y vocabulario adecuados al público. Un error repetido en un perfil profesional resta credibilidad.</p></div>
+        <div class="card"><h4>Audiovisual</h4><p class="small">La <b>comunicación audiovisual</b> incluye voz, ritmo, encuadre e iluminación. En video, el sonido claro importa tanto como la imagen.</p></div>
+        <div class="card"><h4>No verbal</h4><p class="small">El <b>lenguaje corporal</b> (postura, mirada, gestos) y la <b>presentación profesional</b> (vestimenta y entorno) transmiten seguridad o descuido.</p></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <span class="sub-tag">6.3</span><h3>Reputación digital</h3>
+      <div class="grid g2">
+        <div>
+          <p>La reputación digital es la opinión colectiva que se forma sobre una persona a partir de su actividad en línea y de lo que otros dicen de ella. Se sostiene en la <b>credibilidad</b> (saber de lo que se habla) y la <b>confianza</b> (cumplir lo que se promete), y se refleja en la <b>percepción pública</b>.</p>
+          <p>La <b>gestión de comentarios</b> implica responder con respeto, agradecer las críticas útiles y no discutir con ataques personales. Ante <b>situaciones negativas</b> (un error público, una mala interpretación) se recomienda reconocer el hecho, explicar qué se hará para corregirlo y evitar borrar todo sin dar explicación, porque las capturas suelen circular de todos modos.</p>
+        </div>
+        <div>
+          <h4>Diagrama de reputación digital</h4>
+          <div class="flow" style="flex-direction:column">
+            <div class="node"><b>Acciones y contenido</b><span class="small muted">Lo que publico y hago</span></div><div class="arrow">↓</div>
+            <div class="node"><b>Interacción y opiniones</b><span class="small muted">Lo que otros comentan y comparten</span></div><div class="arrow">↓</div>
+            <div class="node"><b>Reputación</b><span class="small muted">Percepción colectiva de credibilidad y confianza</span></div><div class="arrow">↺</div>
+            <div class="node"><b>Ajuste</b><span class="small muted">Corrijo y mejoro según la retroalimentación</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <span class="sub-tag">6.4</span><h3>Tono y estilo de comunicación</h3>
+      <p>El tono es la actitud con la que se comunica. No existe uno correcto para todos; lo importante es elegirlo según el objetivo y <b>adaptarlo a cada plataforma</b> sin cambiar de identidad.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Tono</th><th>Rasgo principal</th><th>Frase de ejemplo</th><th>Dónde funciona</th></tr></thead>
+        <tbody>
+          <tr><td><b>Formal</b></td><td>Lenguaje cuidado y distante</td><td>“Comparto el informe sobre la reforma fiscal 2026.”</td><td>Documentos, LinkedIn</td></tr>
+          <tr><td><b>Profesional</b></td><td>Claro, preciso y respetuoso</td><td>“Tres aprendizajes de mi proyecto de auditoría.”</td><td>LinkedIn, sitio web</td></tr>
+          <tr><td><b>Cercano</b></td><td>Conversacional y amable</td><td>“¿A ti también te pasó esto en tu primer empleo?”</td><td>Instagram, TikTok</td></tr>
+          <tr><td><b>Informativo</b></td><td>Centrado en datos y hechos</td><td>“Así se calcula la tasa de engagement.”</td><td>YouTube, carruseles</td></tr>
+          <tr><td><b>Persuasivo</b></td><td>Invita a actuar</td><td>“Descarga la plantilla y organiza tu semana.”</td><td>Llamados a la acción</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="sub">
+      <span class="sub-tag">6.5</span><h3>Coherencia de la imagen profesional</h3>
+      <p>La coherencia significa que la <b>identidad y la comunicación</b> coinciden en todos los perfiles, y que los <b>valores</b> que se declaran aparecen también en el contenido. Labrecque et al. (2011) advierten que la falta de control sobre la información en línea puede provocar que la marca proyectada no coincida con la deseada; por eso revisar la <b>consistencia entre perfiles</b> es una tarea periódica. Al final, la <b>percepción de la audiencia</b> se forma con el conjunto, no con un solo perfil.</p>
+      <div class="grid g2">
+        <div class="card" style="border-top:4px solid var(--ok)"><span class="tag example">Perfil coherente</span><ul class="small" style="margin:10px 0 0;padding-left:18px"><li>Misma foto y nombre en LinkedIn, Instagram y GitHub.</li><li>Biografías que repiten la misma propuesta de valor.</li><li>Contenido alineado con sus pilares.</li><li>Valores declarados que se ven en cómo responde.</li></ul></div>
+        <div class="card" style="border-top:4px solid var(--bad)"><span class="tag" style="background:rgba(194,65,59,.12);color:#9b2f2a">Perfil incoherente</span><ul class="small" style="margin:10px 0 0;padding-left:18px"><li>Foto informal en LinkedIn y otra distinta en cada red.</li><li>Dice ser “experto en datos” pero no muestra ningún proyecto.</li><li>Publica temas sin relación con su objetivo.</li><li>Predica respeto pero discute de forma agresiva.</li></ul></div>
+      </div>
+      <p class="small muted" style="margin-top:10px">Ejemplos ficticios con fines didácticos.</p>
+    </div>
+    <div class="chap-nav"><a href="#cap05">← Capítulo 05</a><a href="#cap07">Capítulo 07 →</a></div>
+  </div>
+</section>
+
+<!-- ======================= CAPÍTULO 07 ======================= -->
+<section class="dark chapter" id="cap07" data-chap="cap07">
+  <div class="wrap">
+    <div class="chap-head reveal"><div class="chap-num">07</div><div><p class="eyebrow">Capítulo 07</p><h2>Tecnología e inteligencia artificial</h2><p class="lead">Las herramientas digitales y la IA generativa facilitan crear contenido, pero no sustituyen la identidad ni el criterio de la persona.</p></div></div>
+
+    <div class="sub">
+      <span class="sub-tag">7.1</span><h3>Uso de IA en el branding personal</h3>
+      <p>La <b>inteligencia artificial generativa</b> produce texto, imágenes, audio o video a partir de instrucciones. La UNESCO señala que estas herramientas se volvieron conocidas por el público a finales de 2022 con el lanzamiento de ChatGPT, y recomienda un enfoque centrado en las personas para su uso <span class="cite">(Miao y Holmes, 2023)</span>. En el branding personal la IA puede apoyar varias tareas:</p>
+      <div class="grid g4">
+        <div class="card"><h4>Asistentes de escritura</h4><p class="small">Revisar ortografía, ajustar el tono o resumir un texto propio.</p></div>
+        <div class="card"><h4>Generación de ideas</h4><p class="small">Proponer temas para los pilares de contenido o títulos alternativos.</p></div>
+        <div class="card"><h4>Personalización</h4><p class="small">Adaptar un mismo mensaje a LinkedIn, Instagram o TikTok.</p></div>
+        <div class="card"><h4>Apoyo estratégico</h4><p class="small">Organizar un calendario o detectar huecos en la propuesta de valor.</p></div>
+      </div>
+      <div class="callout">La regla práctica es usar la IA como <b>asistente</b>, no como <b>autor</b>: la experiencia, las opiniones y los datos deben ser propios y verificados.</div>
+    </div>
+
+    <div class="sub">
+      <span class="sub-tag">7.2</span><h3>Herramientas digitales para crear contenido</h3>
+      <div class="row" style="margin-bottom:12px" id="toolFilters" role="group" aria-label="Filtrar herramientas">
+        <button class="btn btn-sm btn-o" data-f="todas" aria-pressed="true">Todas</button>
+        <button class="btn btn-sm btn-o" data-f="diseño" aria-pressed="false">Diseño</button>
+        <button class="btn btn-sm btn-o" data-f="video" aria-pressed="false">Video</button>
+        <button class="btn btn-sm btn-o" data-f="ia" aria-pressed="false">IA</button>
+        <button class="btn btn-sm btn-o" data-f="organización" aria-pressed="false">Organización</button>
+        <button class="btn btn-sm btn-o" data-f="analítica" aria-pressed="false">Analítica</button>
+      </div>
+      <div class="grid g3" id="toolGrid"></div>
+      <h4 style="margin-top:26px">Comparación de funcionalidades</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Herramienta</th><th>Diseño gráfico</th><th>Edición de video</th><th>Texto con IA</th><th>Planificación</th><th>Uso típico en marca personal</th></tr></thead>
+        <tbody>
+          <tr><td><b>Canva</b></td><td>✔</td><td>✔ básica</td><td>✔ funciones de IA</td><td>✔ programación de publicaciones</td><td>Plantillas visuales coherentes</td></tr>
+          <tr><td><b>Adobe Express</b></td><td>✔</td><td>✔ básica</td><td>✔ funciones de IA</td><td>✔ planificador</td><td>Gráficos rápidos para redes</td></tr>
+          <tr><td><b>ChatGPT / Claude</b></td><td>—</td><td>—</td><td>✔</td><td>Apoyo en ideas</td><td>Borradores, revisión de tono</td></tr>
+          <tr><td><b>CapCut</b></td><td>—</td><td>✔</td><td>✔ subtítulos automáticos</td><td>—</td><td>Video corto vertical</td></tr>
+          <tr><td><b>Notion / Trello</b></td><td>—</td><td>—</td><td>Notion incluye IA</td><td>✔</td><td>Calendario editorial y tareas</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small" style="color:var(--gray)">Las funciones cambian con frecuencia; verifica en el sitio oficial de cada herramienta antes de elegirla.</p>
+    </div>
+
+    <div class="sub">
+      <span class="sub-tag">7.3</span><h3>Automatización y análisis de datos</h3>
+      <p>La <b>programación de publicaciones</b> permite dejar listo el contenido de la semana y publicarlo de forma automática. Las herramientas de <b>gestión de redes</b> (por ejemplo Meta Business Suite, Buffer o Hootsuite) reúnen varias cuentas en un solo panel. La <b>automatización de tareas</b> incluye respuestas guardadas, recordatorios y flujos entre aplicaciones. Por último, la <b>analítica digital</b> recoge datos de alcance e interacción, pero su valor real está en la <b>interpretación de resultados</b>: entender por qué un contenido funcionó y decidir qué repetir.</p>
+      <div class="flow">
+        <div class="node"><b>1. Planear</b><span class="small muted">Pilares y calendario</span></div><div class="arrow">→</div>
+        <div class="node"><b>2. Crear</b><span class="small muted">Diseño, video, texto</span></div><div class="arrow">→</div>
+        <div class="node"><b>3. Programar</b><span class="small muted">Publicación automática</span></div><div class="arrow">→</div>
+        <div class="node"><b>4. Medir</b><span class="small muted">Métricas de la plataforma</span></div><div class="arrow">→</div>
+        <div class="node"><b>5. Ajustar</b><span class="small muted">Decisiones con datos</span></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <span class="sub-tag">7.4</span><h3>Oportunidades y riesgos de la IA</h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Dimensión</th><th>Oportunidad</th><th>Riesgo</th><th>Buena práctica</th></tr></thead>
+        <tbody>
+          <tr><td><b>Productividad</b></td><td>Menos tiempo en tareas repetitivas</td><td>Publicar en exceso sin calidad</td><td>Priorizar menos piezas, mejor pensadas</td></tr>
+          <tr><td><b>Creatividad</b></td><td>Explorar ideas y formatos nuevos</td><td>Contenido genérico y repetido</td><td>Partir de experiencias propias</td></tr>
+          <tr><td><b>Personalización</b></td><td>Adaptar mensajes a cada público</td><td>Perder una voz reconocible</td><td>Definir y respetar una guía de tono</td></tr>
+          <tr><td><b>Desinformación</b></td><td>Resumir información rápidamente</td><td>Datos inventados o erróneos</td><td>Verificar cada dato en la fuente original</td></tr>
+          <tr><td><b>Privacidad</b></td><td>—</td><td>Compartir datos personales o de terceros</td><td>No ingresar información sensible</td></tr>
+          <tr><td><b>Derechos de autor</b></td><td>Generar recursos propios</td><td>Usar obras ajenas sin permiso</td><td>Revisar licencias y citar fuentes</td></tr>
+          <tr><td><b>Dependencia tecnológica</b></td><td>Apoyo constante</td><td>Pérdida de habilidades propias</td><td>Redactar primero, revisar con IA después</td></tr>
+          <tr><td><b>Autenticidad</b></td><td>Mejorar la forma</td><td>Una marca que no suena a la persona</td><td>Transparencia sobre el uso de IA</td></tr>
+        </tbody>
+      </table></div>
+      <h4>Ejemplos de aplicación</h4>
+      <div class="grid g3">
+        <div class="card"><span class="tag example">Ejemplo</span><p class="small" style="margin-top:8px">Un estudiante escribe su apartado “Acerca de” y pide a un asistente que lo haga más breve sin cambiar sus ideas.</p></div>
+        <div class="card"><span class="tag example">Ejemplo</span><p class="small" style="margin-top:8px">Una diseñadora usa Canva para crear plantillas con su paleta y programa un carrusel semanal.</p></div>
+        <div class="card"><span class="tag example">Ejemplo</span><p class="small" style="margin-top:8px">Un divulgador graba en el celular, agrega subtítulos automáticos en CapCut y revisa cada palabra antes de publicar.</p></div>
+      </div>
+    </div>
+    <div class="chap-nav"><a href="#cap06">← Capítulo 06</a><a href="#cap08">Capítulo 08 →</a></div>
+  </div>
+</section>
+
+<!-- ======================= CAPÍTULO 08 ======================= -->
+<section class="light chapter" id="cap08" data-chap="cap08">
+  <div class="wrap">
+    <div class="chap-head reveal"><div class="chap-num">08</div><div><p class="eyebrow">Capítulo 08</p><h2>Medición de resultados y casos de éxito</h2><p class="lead">Lo que no se mide se gestiona a ciegas. Este capítulo explica los indicadores principales y analiza dos marcas personales documentadas.</p></div></div>
+
+    <div class="sub">
+      <span class="sub-tag">8.1</span><h3>Indicadores de desempeño (KPI)</h3>
+      <p>Un KPI (<i>Key Performance Indicator</i>) es una métrica elegida porque muestra si se está avanzando hacia un objetivo concreto. Su <b>importancia</b> está en que convierte una meta abstracta (“tener mejor presencia”) en algo observable (“aumentar las visitas al perfil”). En el <b>branding personal</b> no todas las métricas son KPI: los seguidores pueden ser un dato de vanidad si el objetivo es conseguir entrevistas de trabajo. Por eso cada KPI debe nacer de un objetivo.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Objetivo</th><th>KPI sugerido</th><th>Dónde se consulta</th></tr></thead>
+        <tbody>
+          <tr><td>Ser más visible</td><td>Alcance, impresiones, apariciones en búsquedas</td><td>Estadísticas de cada plataforma</td></tr>
+          <tr><td>Generar conversación</td><td>Tasa de engagement, comentarios</td><td>Estadísticas por publicación</td></tr>
+          <tr><td>Atraer oportunidades</td><td>Mensajes recibidos, visitas al perfil, clics al portafolio</td><td>Perfil y analítica web</td></tr>
+          <tr><td>Convertir</td><td>Inscripciones, descargas, solicitudes de servicio</td><td>Formularios y analítica web</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="sub">
+      <span class="sub-tag">8.2</span><h3>Alcance, interacción y crecimiento</h3>
+      <div class="grid g4">
+        <div class="kpi"><div class="n" style="font-size:1.25rem">Alcance</div><div class="l">Número de cuentas <b>únicas</b> que vieron el contenido.</div></div>
+        <div class="kpi"><div class="n" style="font-size:1.25rem">Impresiones</div><div class="l">Total de veces que se mostró, aunque sea a la misma persona.</div></div>
+        <div class="kpi"><div class="n" style="font-size:1.25rem">Seguidores</div><div class="l">Personas que se suscriben; importa su crecimiento y su calidad.</div></div>
+        <div class="kpi"><div class="n" style="font-size:1.25rem">Visualizaciones</div><div class="l">Reproducciones de un video; cada plataforma define cuándo cuenta una.</div></div>
+      </div>
+      <p style="margin-top:16px">Las <b>interacciones</b> son las acciones que realiza la audiencia: me gusta, comentarios, compartidos y guardados. Cada plataforma las nombra de forma distinta, así que al comparar redes conviene usar porcentajes y no números absolutos.</p>
+    </div>
+
+    <div class="sub">
+      <span class="sub-tag">8.3</span><h3>Engagement y conversiones</h3>
+      <div class="grid g2">
+        <div>
+          <div class="card" style="margin-bottom:12px"><b>Engagement rate por alcance</b><p style="font-family:var(--mono);margin:8px 0">ER = (interacciones ÷ alcance) × 100</p><p class="small muted">Mide qué proporción de quienes vieron el contenido participó.</p></div>
+          <div class="card" style="margin-bottom:12px"><b>Engagement rate por seguidores</b><p style="font-family:var(--mono);margin:8px 0">ER = (interacciones ÷ seguidores) × 100</p><p class="small muted">Útil para comparar cuentas de distinto tamaño.</p></div>
+          <div class="card" style="margin-bottom:12px"><b>CTR (tasa de clics)</b><p style="font-family:var(--mono);margin:8px 0">CTR = (clics ÷ impresiones) × 100</p><p class="small muted">Indica cuánto <b>tráfico</b> genera un contenido hacia un enlace.</p></div>
+          <div class="card" style="margin-bottom:12px"><b>Tasa de conversión</b><p style="font-family:var(--mono);margin:8px 0">TC = (conversiones ÷ clics) × 100</p><p class="small muted">Una conversión es la acción final deseada: descargar, inscribirse, escribir.</p></div>
+          <div class="card"><b>Crecimiento de seguidores</b><p style="font-family:var(--mono);margin:8px 0">C = ((final − inicial) ÷ inicial) × 100</p></div>
+        </div>
+        <div>
+          <div class="card"><span class="tag demo">Ejemplo numérico demostrativo</span>
+            <p class="small" style="margin-top:10px">Una publicación tuvo <b>2,000</b> de alcance, <b>2,600</b> impresiones, <b>150</b> interacciones, <b>65</b> clics y <b>13</b> descargas de un portafolio. La cuenta tiene <b>1,200</b> seguidores.</p>
+            <ul class="small" style="padding-left:18px">
+              <li>ER por alcance = 150 ÷ 2,000 × 100 = <b>7.5 %</b></li>
+              <li>ER por seguidores = 150 ÷ 1,200 × 100 = <b>12.5 %</b></li>
+              <li>CTR = 65 ÷ 2,600 × 100 = <b>2.5 %</b></li>
+              <li>Conversión = 13 ÷ 65 × 100 = <b>20 %</b></li>
+            </ul>
+            <p class="small muted">La <b>participación de la audiencia</b> fue alta, pero solo el 2.5 % hizo clic: la siguiente publicación podría mejorar el llamado a la acción.</p>
+          </div>
+          <div class="lab" style="margin-top:16px">
+            <div class="lab-top"><h4>Calculadora de KPI</h4><span class="tag">Interactiva</span></div>
+            <div class="grid g2">
+              <div class="field"><label for="kAl">Alcance</label><input id="kAl" type="number" min="0" value="2000"></div>
+              <div class="field"><label for="kIm">Impresiones</label><input id="kIm" type="number" min="0" value="2600"></div>
+              <div class="field"><label for="kIn">Interacciones</label><input id="kIn" type="number" min="0" value="150"></div>
+              <div class="field"><label for="kSe">Seguidores</label><input id="kSe" type="number" min="0" value="1200"></div>
+              <div class="field"><label for="kCl">Clics</label><input id="kCl" type="number" min="0" value="65"></div>
+              <div class="field"><label for="kCo">Conversiones</label><input id="kCo" type="number" min="0" value="13"></div>
+            </div>
+            <div class="grid g2" id="kOut" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+      <h4 style="margin-top:30px">Dashboard de métricas <span class="tag demo">Datos demostrativos</span></h4>
+      <div class="lab">
+        <div class="grid g4" style="margin-bottom:16px">
+          <div class="kpi"><div class="n">8,400</div><div class="l">Alcance mensual</div></div>
+          <div class="kpi"><div class="n">6.1 %</div><div class="l">ER promedio por alcance</div></div>
+          <div class="kpi"><div class="n">+9 %</div><div class="l">Crecimiento de seguidores</div></div>
+          <div class="kpi"><div class="n">31</div><div class="l">Clics al portafolio</div></div>
+        </div>
+        <div class="grid g2">
+          <div><h4>Alcance por semana</h4><div id="dashWeeks"></div></div>
+          <div><h4>ER por tipo de contenido</h4><div id="dashTypes"></div></div>
+        </div>
+        <p class="small" style="color:#F2C566;margin-top:10px">Cifras ficticias creadas solo para mostrar cómo se lee un tablero. No representan a ninguna persona ni plataforma real.</p>
+      </div>
+    </div>
+
+    <div class="sub">
+      <span class="sub-tag">8.4</span><h3>Análisis de dos marcas personales exitosas</h3>
+      <p>Se eligieron dos casos con información pública y verificable. El criterio de “éxito” aquí no es el número de seguidores, sino que ambas personas son reconocidas por una idea clara, construida sobre trabajo de fondo. No se atribuyen ingresos ni métricas que no estén documentadas.</p>
+      <div class="grid g2">
+        <article class="card accent">
+          <div class="row"><span class="pbadge" style="background:#1769AA">BB</span><div><h4 style="margin:0">Brené Brown</h4><span class="small muted">Investigadora en trabajo social</span></div></div>
+          <details class="acc" open><summary>Trayectoria</summary><div class="acc-b small">Es profesora investigadora en la Universidad de Houston, donde ocupa la cátedra Huffington Foundation–Brené Brown en el Graduate College of Social Work, y profesora visitante en la McCombs School of Business de la Universidad de Texas en Austin <span class="cite">(TED, s. f.)</span>.</div></details>
+          <details class="acc"><summary>Identidad personal</summary><div class="acc-b small">Investigadora que estudia el valor, la vulnerabilidad, la vergüenza y la empatía <span class="cite">(TED, s. f.)</span>; combina rigor académico con un estilo narrativo personal.</div></details>
+          <details class="acc"><summary>Propuesta de valor</summary><div class="acc-b small">Traducir hallazgos de investigación cualitativa en ideas aplicables al liderazgo y a la vida diaria.</div></details>
+          <details class="acc"><summary>Plataformas utilizadas</summary><div class="acc-b small">Charlas TED (su charla de TEDxHouston de 2010, <i>The power of vulnerability</i>), libros, el pódcast <i>Unlocking Us</i> y su sitio web oficial <span class="cite">(Brown, 2010; TED, s. f.)</span>.</div></details>
+          <details class="acc"><summary>Estrategia de contenido</summary><div class="acc-b small">Un tema central sostenido durante años y repetido en distintos formatos: investigación, libro, charla, pódcast.</div></details>
+          <details class="acc"><summary>Elementos diferenciadores</summary><div class="acc-b small">Autoridad académica verificable unida a historias personales y humor.</div></details>
+          <details class="acc"><summary>Posicionamiento</summary><div class="acc-b small">Referente en temas de vulnerabilidad y liderazgo; TED presenta su charla de 2010 como una de las más vistas del mundo <span class="cite">(TED, s. f.)</span>.</div></details>
+          <details class="acc"><summary>Aprendizajes</summary><div class="acc-b small">Una marca sólida nace de un tema propio y de evidencia; la narrativa personal hace accesible ese conocimiento.</div></details>
+          <p class="small" style="margin-top:10px"><a href="https://brenebrown.com/" target="_blank" rel="noopener">Sitio oficial ↗</a> · <a href="https://www.ted.com/talks/brene_brown_the_power_of_vulnerability" target="_blank" rel="noopener">Charla TED ↗</a></p>
+        </article>
+        <article class="card accent">
+          <div class="row"><span class="pbadge" style="background:#247DB5">SS</span><div><h4 style="margin:0">Simon Sinek</h4><span class="small muted">Autor y conferencista sobre liderazgo</span></div></div>
+          <details class="acc" open><summary>Trayectoria</summary><div class="acc-b small">Ganó visibilidad internacional con su charla <i>How great leaders inspire action</i>, presentada en TEDxPuget Sound en septiembre de 2009 <span class="cite">(Sinek, 2009a)</span>, y con su libro <i>Start With Why</i> <span class="cite">(Sinek, 2009b)</span>.</div></details>
+          <details class="acc"><summary>Identidad personal</summary><div class="acc-b small">Comunicador optimista, centrado en el propósito y en la inspiración dentro de las organizaciones.</div></details>
+          <details class="acc"><summary>Propuesta de valor</summary><div class="acc-b small">Un modelo simple para explicar el liderazgo inspirador: el círculo dorado y la pregunta “¿por qué?” <span class="cite">(Sinek, 2009a)</span>.</div></details>
+          <details class="acc"><summary>Plataformas utilizadas</summary><div class="acc-b small">Charlas, libros y su sitio web oficial, donde concentra cursos y recursos.</div></details>
+          <details class="acc"><summary>Estrategia de contenido</summary><div class="acc-b small">Una idea central (“empieza con el porqué”) que da nombre a su marca y se desarrolla en libros y conferencias posteriores.</div></details>
+          <details class="acc"><summary>Elementos diferenciadores</summary><div class="acc-b small">Un concepto visual fácil de recordar y de dibujar: tres círculos concéntricos.</div></details>
+          <details class="acc"><summary>Posicionamiento</summary><div class="acc-b small">Asociado de forma directa con el concepto de propósito en el liderazgo.</div></details>
+          <details class="acc"><summary>Aprendizajes</summary><div class="acc-b small">Una propuesta de valor simple y con nombre propio facilita que la audiencia la recuerde y la comparta.</div></details>
+          <p class="small" style="margin-top:10px"><a href="https://simonsinek.com/" target="_blank" rel="noopener">Sitio oficial ↗</a> · <a href="https://www.ted.com/talks/simon_sinek_how_great_leaders_inspire_action" target="_blank" rel="noopener">Charla TED ↗</a></p>
+        </article>
+      </div>
+      <h4 style="margin-top:24px">Tabla comparativa de casos</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Criterio</th><th>Brené Brown</th><th>Simon Sinek</th></tr></thead>
+        <tbody>
+          <tr><td><b>Base de autoridad</b></td><td>Investigación académica</td><td>Modelo conceptual propio</td></tr>
+          <tr><td><b>Tema central</b></td><td>Vulnerabilidad, valor, empatía</td><td>Propósito y liderazgo</td></tr>
+          <tr><td><b>Formato detonante</b></td><td>Charla TEDxHouston (2010)</td><td>Charla TEDxPuget Sound (2009)</td></tr>
+          <tr><td><b>Recurso diferenciador</b></td><td>Narrativa personal con evidencia</td><td>Concepto visual memorable</td></tr>
+          <tr><td><b>Lección para estudiantes</b></td><td>Especializarse en un tema</td><td>Resumir la propuesta en una idea</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="chap-nav"><a href="#cap07">← Capítulo 07</a><a href="#cap09">Capítulo 09 →</a></div>
+  </div>
+</section>
+
+<!-- ======================= CAPÍTULO 09 ======================= -->
+<section class="white chapter" id="cap09" data-chap="cap09">
+  <div class="wrap">
+    <div class="chap-head reveal"><div class="chap-num">09</div><div><p class="eyebrow">Capítulo 09</p><h2>Investigación de campo y conclusiones</h2><p class="lead">La encuesta de este capítulo está diseñada y lista para aplicarse. Mientras no existan respuestas reales, el panel de resultados funciona como plantilla.</p></div></div>
+    <div class="callout warn"><b>Estado de la investigación de campo:</b> <span id="fieldStatus">pendiente de aplicación</span>. Este sitio no muestra participantes, porcentajes ni conclusiones empíricas inventadas.</div>
+
+    <div class="sub">
+      <span class="sub-tag">9.1</span><h3>Diseño de encuesta</h3>
+      <div class="grid g3">
+        <div class="card"><h4>Objetivo</h4><p class="small">Conocer las prácticas de presencia digital y la percepción del branding personal en estudiantes universitarios.</p></div>
+        <div class="card"><h4>Tipo de investigación</h4><p class="small">Cuantitativa, descriptiva y de corte transversal, con un cuestionario estructurado.</p></div>
+        <div class="card"><h4>Población objetivo</h4><p class="small">Estudiantes de licenciatura de la facultad o institución donde se aplique.</p></div>
+        <div class="card"><h4>Muestra</h4><p class="small">No probabilística por conveniencia; el tamaño se registrará al cerrar la aplicación.</p></div>
+        <div class="card"><h4>Cuestionario</h4><p class="small">Ocho preguntas breves, anónimas, sin datos de contacto.</p></div>
+        <div class="card"><h4>Tipo de preguntas</h4><p class="small">Opción múltiple, selección múltiple y escala de Likert de 1 a 5.</p></div>
+      </div>
+      <h4 style="margin-top:24px">Formulario de encuesta</h4>
+      <form id="survey" class="lab" novalidate>
+        <div class="lab-top"><h4>Cuestionario BRANDLAB</h4><span class="tag">Anónimo · se guarda solo en este navegador</span></div>
+        <div class="grid g2">
+          <div class="field"><label for="s1">1. Rango de edad</label><select id="s1" name="edad" required><option value="">Selecciona…</option><option>18–20</option><option>21–23</option><option>24–26</option><option>27 o más</option></select></div>
+          <div class="field"><label for="s2">2. ¿Conoces el término “marca personal”?</label><select id="s2" name="conoce" required><option value="">Selecciona…</option><option>Sí, y sé explicarlo</option><option>Lo he escuchado</option><option>No</option></select></div>
+        </div>
+        <div class="field"><label>3. ¿En qué plataformas tienes un perfil activo? (puedes elegir varias)</label><div class="chk" id="s3">
+          <label><input type="checkbox" name="plat" value="LinkedIn">LinkedIn</label><label><input type="checkbox" name="plat" value="Instagram">Instagram</label><label><input type="checkbox" name="plat" value="TikTok">TikTok</label><label><input type="checkbox" name="plat" value="Facebook">Facebook</label><label><input type="checkbox" name="plat" value="YouTube">YouTube</label><label><input type="checkbox" name="plat" value="Otra">Otra</label></div></div>
+        <div class="grid g2">
+          <div class="field"><label for="s4">4. ¿Usas alguna red con fines profesionales?</label><select id="s4" name="profesional" required><option value="">Selecciona…</option><option>Sí</option><option>A veces</option><option>No</option></select></div>
+          <div class="field"><label for="s5">5. ¿Has buscado tu nombre en Internet?</label><select id="s5" name="busqueda" required><option value="">Selecciona…</option><option>Sí, en el último año</option><option>Sí, hace más de un año</option><option>Nunca</option></select></div>
+        </div>
+        <div class="field"><label for="s6">6. Del 1 al 5, ¿qué tan coherente consideras tu imagen entre plataformas? (1 = nada, 5 = totalmente)</label><input id="s6" name="coherencia" type="range" min="1" max="5" value="3" style="width:100%"><span class="small" id="s6v">3</span></div>
+        <div class="grid g2">
+          <div class="field"><label for="s7">7. ¿Usas IA para crear o revisar contenido?</label><select id="s7" name="ia" required><option value="">Selecciona…</option><option>Con frecuencia</option><option>A veces</option><option>Nunca</option></select></div>
+          <div class="field"><label for="s8">8. ¿Qué te impide trabajar tu marca personal?</label><select id="s8" name="barrera" required><option value="">Selecciona…</option><option>Falta de tiempo</option><option>No sé por dónde empezar</option><option>Privacidad</option><option>No lo considero necesario</option></select></div>
+        </div>
+        <div class="row"><button class="btn btn-p" type="submit">Registrar respuesta</button><span class="small" id="surveyMsg" aria-live="polite"></span></div>
+      </form>
+    </div>
+
+    <div class="sub">
+      <span class="sub-tag">9.2</span><h3>Aplicación y recopilación de respuestas</h3>
+      <div class="grid g4">
+        <div class="card"><h4>Procedimiento</h4><p class="small">Invitar a los grupos, explicar el objetivo y el carácter anónimo, y dar 5 minutos para responder.</p></div>
+        <div class="card"><h4>Medio</h4><p class="small">Este formulario en un dispositivo del aplicador, o una versión equivalente en Google Forms o Microsoft Forms.</p></div>
+        <div class="card"><h4>Participantes</h4><p class="small">Registrados en este navegador: <b id="nPart">0</b>. El número final se informará al cerrar la aplicación.</p></div>
+        <div class="card"><h4>Organización de datos</h4><p class="small">Las respuestas se pueden copiar en formato CSV y pegar en Excel o Google Sheets para analizarlas en una hoja de cálculo.</p></div>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-g btn-sm" id="exportCsv" type="button">Copiar respuestas como CSV</button>
+        <button class="btn btn-g btn-sm" id="clearSurvey" type="button">Borrar respuestas de este navegador</button>
+      </div>
+      <p class="small muted" style="margin-top:8px">Limitación: el sitio no tiene base de datos. Las respuestas se guardan con <i>localStorage</i> únicamente en el navegador donde se capturan; no se envían a ningún servidor.</p>
+    </div>
+
+    <div class="sub">
+      <span class="sub-tag">9.3</span><h3>Análisis de resultados</h3>
+      <div class="lab">
+        <div class="lab-top"><h4>Panel de resultados</h4>
+          <div class="row"><span class="tag" id="dataBadge">Respuestas reales: 0</span><button class="btn btn-sm btn-o" id="demoToggle" type="button" aria-pressed="false">Ver ejemplo demostrativo</button></div></div>
+        <div id="demoBanner" class="callout warn" style="display:none;color:#F2C566"><b>DATOS DEMOSTRATIVOS.</b> Las cifras siguientes son ficticias y solo muestran cómo se verá el panel. No son resultados de investigación.</div>
+        <div id="resEmpty" class="card"><p style="margin:0">Aún no hay respuestas registradas. Cuando se apliquen las encuestas, aquí aparecerán las frecuencias, los porcentajes y las gráficas de forma automática.</p></div>
+        <div id="resPanel" style="display:none">
+          <div class="grid g4" style="margin-bottom:16px" id="resKpis"></div>
+          <div class="grid g2">
+            <div class="card"><h4>Plataformas con perfil activo (%)</h4><div id="resPlat"></div></div>
+            <div class="card"><h4>Conocimiento del término</h4><div class="row" style="gap:20px;align-items:center"><div class="pie" id="resPie" role="img" aria-label="Gráfica de pastel del conocimiento del término"></div><div class="legend" id="resLegend"></div></div></div>
+            <div class="card"><h4>Uso de IA</h4><div id="resIA"></div></div>
+            <div class="card"><h4>Barreras principales</h4><div id="resBar"></div></div>
+          </div>
+          <div class="card" style="margin-top:16px"><h4>Tabla de frecuencias</h4><div class="tbl-wrap" style="margin:0"><table><thead><tr><th>Pregunta</th><th>Opción</th><th>Frecuencia</th><th>%</th></tr></thead><tbody id="resTable"></tbody></table></div></div>
+        </div>
+        <h4 style="margin-top:18px">Interpretación y hallazgos principales</h4>
+        <p id="interp">La interpretación se redactará a partir de los datos reales. Como guía, conviene comparar cada resultado con lo que dice la literatura: por ejemplo, si los participantes reportan baja coherencia entre plataformas, eso coincidiría con los retos de control de la marca en línea descritos por Labrecque et al. (2011).</p>
+      </div>
+    </div>
+
+    <div class="sub">
+      <span class="sub-tag">9.4</span><h3>Conclusiones y recomendaciones</h3>
+      <p>Las conclusiones se dividen en dos partes. La primera se apoya en la revisión teórica de este sitio y ya puede presentarse. La segunda depende de la encuesta y queda como plantilla hasta contar con respuestas reales.</p>
+      <div class="grid g2">
+        <div class="card accent">
+          <span class="tag theory">Conclusiones teóricas</span>
+          <h4 style="margin-top:10px">Respuesta a las preguntas de investigación</h4>
+          <p class="small"><b>PS1.</b> La literatura distingue la marca personal como resultado o percepción, y el branding personal como el proceso estratégico que la produce <span class="cite">(Gorbatov et al., 2018; Scheidt et al., 2020)</span>.</p>
+          <p class="small"><b>PS2.</b> No hay una plataforma mejor en general: LinkedIn favorece la credibilidad profesional, Instagram la identidad visual, TikTok el descubrimiento y YouTube la permanencia. La elección depende del objetivo y del público.</p>
+          <p class="small"><b>PS3.</b> Pendiente de los datos de campo.</p>
+          <h4>Cumplimiento de objetivos</h4>
+          <p class="small">OE1, OE2 y OE3 se cubren en los capítulos 2 a 8. OE4 se cumplirá al aplicar y analizar la encuesta.</p>
+        </div>
+        <div class="card" style="border-top:3px solid var(--warn)">
+          <span class="tag demo">Plantilla · pendiente de datos</span>
+          <h4 style="margin-top:10px">Principales hallazgos empíricos</h4>
+          <p class="small muted">[Redactar aquí los hallazgos con base en las frecuencias reales del panel 9.3.]</p>
+          <h4>Recomendaciones</h4>
+          <ul class="small" style="padding-left:18px">
+            <li>Definir una propuesta de valor antes de abrir o actualizar perfiles.</li>
+            <li>Elegir de una a tres plataformas según el objetivo, en lugar de estar en todas.</li>
+            <li>Revisar la huella digital al menos una vez al año.</li>
+            <li>Medir con KPI ligados a objetivos y no solo con seguidores.</li>
+            <li>Usar la IA como apoyo, verificando datos y cuidando la voz propia.</li>
+          </ul>
+          <h4>Limitaciones del estudio</h4>
+          <p class="small">Muestra no probabilística, datos autorreportados y almacenamiento local que no permite reunir respuestas de varios dispositivos sin exportarlas. Los resultados no podrán generalizarse a toda la población.</p>
+        </div>
+      </div>
+    </div>
+    <div class="chap-nav"><a href="#cap08">← Capítulo 08</a><a href="#laboratorio">Laboratorio →</a></div>
+  </div>
+</section>
+
+<!-- ======================= LABORATORIO ======================= -->
+<section class="dark" id="laboratorio">
+  <div class="wrap">
+    <p class="eyebrow">Herramientas interactivas</p>
+    <h2>Laboratorio de aprendizaje</h2>
+    <p class="lead">Seis herramientas para practicar lo visto en los capítulos. Todo funciona dentro de tu navegador; lo que escribas se guarda solo en este equipo y puedes borrarlo cuando quieras.</p>
+    <div class="row" style="margin:18px 0 6px"><a class="btn btn-o btn-sm" href="#lab-glosario">A · Conceptos</a><a class="btn btn-o btn-sm" href="#lab-comparador">B · Comparador</a><a class="btn btn-o btn-sm" href="#lab-quiz">C · Evaluador</a><a class="btn btn-o btn-sm" href="#lab-simulador">D · Simulador</a><a class="btn btn-o btn-sm" href="#lab-planificador">E · Planificador</a><a class="btn btn-o btn-sm" href="#lab-presencia">F · Presencia digital</a></div>
+
+    <!-- A. Glosario -->
+    <div class="lab" id="lab-glosario">
+      <div class="lab-top"><h3>A · Explorador de conceptos</h3><span class="tag" id="glosCount"></span></div>
+      <label for="glosSearch" class="sr">Buscar concepto</label>
+      <input type="search" id="glosSearch" placeholder="Busca un concepto: engagement, huella, KPI…" autocomplete="off">
+      <div id="glosList" style="margin-top:12px"></div>
+    </div>
+
+    <!-- B. Comparador -->
+    <div class="lab" id="lab-comparador">
+      <div class="lab-top"><h3>B · Comparador de plataformas</h3><span class="tag">Elige dos</span></div>
+      <div class="grid g2">
+        <div class="field"><label for="cmpA">Plataforma A</label><select id="cmpA"></select></div>
+        <div class="field"><label for="cmpB">Plataforma B</label><select id="cmpB"></select></div>
+      </div>
+      <div class="tbl-wrap"><table><thead><tr><th style="width:22%">Criterio</th><th id="cmpHA">A</th><th id="cmpHB">B</th></tr></thead><tbody id="cmpBody"></tbody></table></div>
+    </div>
+
+    <!-- C. Quiz -->
+    <div class="lab" id="lab-quiz">
+      <div class="lab-top"><h3>C · Evaluador de conocimientos</h3><span class="tag" id="qProg">Pregunta 1 de 10</span></div>
+      <div class="bar" style="margin-bottom:16px"><span id="qBar" style="width:0"></span></div>
+      <div id="qBox" aria-live="polite"></div>
+    </div>
+
+    <!-- D. Simulador -->
+    <div class="lab" id="lab-simulador">
+      <div class="lab-top"><h3>D · Simulador de identidad personal</h3><span class="tag">Genera tu ficha</span></div>
+      <div class="grid g2">
+        <form id="simForm">
+          <div class="field"><label for="simName">Nombre o alias</label><input type="text" id="simName" maxlength="60" placeholder="Ej.: Ana R."></div>
+          <div class="field"><label for="simVal">Valores (separados por comas)</label><input type="text" id="simVal" placeholder="Honestidad, aprendizaje, servicio"></div>
+          <div class="field"><label for="simFor">Fortalezas</label><input type="text" id="simFor" placeholder="Análisis, paciencia, organización"></div>
+          <div class="field"><label for="simHab">Habilidades</label><input type="text" id="simHab" placeholder="Excel, SQL, redacción"></div>
+          <div class="field"><label for="simInt">Intereses</label><input type="text" id="simInt" placeholder="Pymes, finanzas, tecnología"></div>
+          <div class="field"><label for="simPub">Público objetivo</label><input type="text" id="simPub" placeholder="Dueños de pequeños negocios"></div>
+          <div class="field"><label for="simProp">Propuesta de valor</label><textarea id="simProp" placeholder="Ayudo a … a … mediante … porque …"></textarea></div>
+          <div class="field"><label>Plataformas seleccionadas</label><div class="chk" id="simPlat"></div></div>
+          <div class="row"><button class="btn btn-p" type="submit">Generar ficha</button><button class="btn btn-o" type="button" id="simReset">Limpiar</button></div>
+        </form>
+        <div><div id="simOut"><div class="card"><p style="margin:0">Completa el formulario y pulsa <b>Generar ficha</b>. Tu ficha de identidad de marca personal aparecerá aquí y podrás copiarla.</p></div></div></div>
+      </div>
+    </div>
+
+    <!-- E. Planificador -->
+    <div class="lab" id="lab-planificador">
+      <div class="lab-top"><h3>E · Planificador de contenido</h3><span class="tag demo">Calendario demostrativo</span></div>
+      <form id="planForm" class="grid g3">
+        <div class="field"><label for="pDate">Fecha</label><input type="date" id="pDate" required></div>
+        <div class="field"><label for="pPlat">Plataforma</label><select id="pPlat"></select></div>
+        <div class="field"><label for="pTema">Tema</label><input type="text" id="pTema" maxlength="80" required placeholder="Ej.: 3 fórmulas de Excel"></div>
+        <div class="field"><label for="pPilar">Pilar de contenido</label><select id="pPilar"><option>Educar</option><option>Mostrar</option><option>Opinar</option><option>Conectar</option></select></div>
+        <div class="field"><label for="pFmt">Formato</label><select id="pFmt"><option>Carrusel</option><option>Video corto</option><option>Artículo</option><option>Imagen</option><option>Historia</option><option>Directo</option></select></div>
+        <div class="field"><label for="pObj">Objetivo</label><select id="pObj"><option>Alcance</option><option>Interacción</option><option>Tráfico</option><option>Conversión</option><option>Comunidad</option></select></div>
+        <div class="row"><button class="btn btn-p" type="submit">Agregar al calendario</button></div>
+      </form>
+      <div class="row" style="justify-content:space-between;margin:16px 0 10px">
+        <div class="row"><button class="btn btn-o btn-sm" id="calPrev" type="button" aria-label="Mes anterior">←</button><b id="calTitle" style="font-family:var(--font-h);min-width:150px;text-align:center"></b><button class="btn btn-o btn-sm" id="calNext" type="button" aria-label="Mes siguiente">→</button></div>
+        <div class="row small"><span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#1769AA"></i> Educar</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#1E9E6A"></i> Mostrar</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#C98A12"></i> Opinar</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#39C5D8"></i> Conectar</span></div>
+      </div>
+      <div class="cal" id="cal"></div>
+      <h4 style="margin-top:20px">Publicaciones planificadas</h4>
+      <div class="tbl-wrap"><table><thead><tr><th>Fecha</th><th>Plataforma</th><th>Tema</th><th>Pilar</th><th>Formato</th><th>Objetivo</th><th></th></tr></thead><tbody id="planBody"></tbody></table></div>
+      <div class="row"><button class="btn btn-o btn-sm" id="planDemo" type="button">Cargar ejemplo</button><button class="btn btn-o btn-sm" id="planClear" type="button">Vaciar calendario</button></div>
+    </div>
+
+    <!-- F. Presencia -->
+    <div class="lab" id="lab-presencia">
+      <div class="lab-top"><h3>F · Evaluación de presencia digital</h3><span class="tag">Autoevaluación orientativa</span></div>
+      <p class="small">Indica qué tan de acuerdo estás con cada afirmación (1 = nada, 5 = totalmente). El resultado es una guía para reflexionar; <b>no es una prueba psicológica ni una evaluación científica validada</b>.</p>
+      <form id="presForm"></form>
+      <div class="row"><button class="btn btn-p" type="button" id="presBtn">Ver resultado</button></div>
+      <div id="presOut" style="margin-top:16px" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= REFERENCIAS ======================= -->
+<section class="light" id="referencias">
+  <div class="wrap">
+    <p class="eyebrow">Respaldo académico</p>
+    <h2>Biblioteca de referencias</h2>
+    <p class="lead">Fuentes que sostienen el contenido del sitio, clasificadas por tipo. Cada tarjeta abre el documento original; las marcadas como <b>acceso abierto</b> pueden leerse completas sin costo.</p>
+    <div class="row" id="refFilters" style="margin:20px 0" role="group" aria-label="Filtrar por tipo de fuente"></div>
+    <div class="grid g3" id="refGrid"></div>
+
+    <div class="sub">
+      <h3>Semblanzas de autores e investigadores</h3>
+      <p class="small muted">Solo se incluye información que aparece en las propias publicaciones o en páginas institucionales consultadas.</p>
+      <div class="grid g3">
+        <div class="card"><h4>Sergey Gorbatov, Svetlana N. Khapova y Evgenia I. Lysova</h4><p class="small"><b>Afiliación (según el artículo):</b> Department of Management and Organization, Vrije Universiteit Amsterdam.<br><b>Área:</b> comportamiento organizacional y carrera.<br><b>Publicación:</b> revisión sistemática interdisciplinaria sobre personal branding (2018).</p><a class="small" href="https://doi.org/10.3389/fpsyg.2018.02238" target="_blank" rel="noopener">Ver artículo ↗</a></div>
+        <div class="card"><h4>Stefan Scheidt, Carsten Gelhard y Jörg Henseler</h4><p class="small"><b>Afiliación (según el artículo):</b> University of Twente; Henseler también en Nova Information Management School, Universidade Nova de Lisboa.<br><b>Área:</b> marketing y gestión de marca.<br><b>Publicación:</b> revisión bibliográfica de 518 artículos sobre personal branding (2020).</p><a class="small" href="https://doi.org/10.3389/fpsyg.2020.01809" target="_blank" rel="noopener">Ver artículo ↗</a></div>
+        <div class="card"><h4>Lauren I. Labrecque, Ereni Markos y George R. Milne</h4><p class="small"><b>Área:</b> marketing interactivo y privacidad del consumidor.<br><b>Publicación:</b> estudio sobre procesos, retos e implicaciones del branding personal en línea (2011).</p><a class="small" href="https://doi.org/10.1016/j.intmar.2010.09.002" target="_blank" rel="noopener">Ver artículo ↗</a></div>
+        <div class="card"><h4>Judita Kasperiuniene y Vilma Zydziunaite</h4><p class="small"><b>Afiliación (según el artículo):</b> Vytautas Magnus University, Lituania.<br><b>Área:</b> identidad profesional y ciencias de la educación.<br><b>Publicación:</b> revisión sistemática sobre identidad profesional en redes sociales (2019).</p><a class="small" href="https://doi.org/10.1177/2158244019828847" target="_blank" rel="noopener">Ver artículo ↗</a></div>
+        <div class="card"><h4>Manel Khedher</h4><p class="small"><b>Afiliación (según la publicación):</b> School of Business, ESC Tunis.<br><b>Área:</b> branding personal y empleabilidad.<br><b>Publicación:</b> marco conceptual sobre los efectos del branding personal en la empleabilidad (2019).</p><a class="small" href="https://doi.org/10.1057/s41262-018-0117-1" target="_blank" rel="noopener">Ver artículo ↗</a></div>
+        <div class="card"><h4>Alice E. Marwick y danah boyd</h4><p class="small"><b>Área:</b> medios sociales y audiencias en línea.<br><b>Publicación:</b> estudio sobre el colapso de contextos y la audiencia imaginada en Twitter (2011).</p><a class="small" href="https://doi.org/10.1177/1461444810365313" target="_blank" rel="noopener">Ver artículo ↗</a></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3>Referencias completas (APA 7.ª edición)</h3>
+      <div id="apaList"></div>
+    </div>
+
+    <div class="sub">
+      <h3>Enlaces y recursos externos</h3>
+      <div class="grid g2">
+        <div>
+          <h4>Buscadores y repositorios académicos</h4>
+          <div class="card" style="margin-bottom:10px"><a href="https://scholar.google.com/" target="_blank" rel="noopener"><b>Google Scholar ↗</b></a><p class="small muted" style="margin:4px 0 0">Buscador de literatura académica; útil para encontrar citas y versiones de acceso abierto.</p></div>
+          <div class="card" style="margin-bottom:10px"><a href="https://www.crossref.org/" target="_blank" rel="noopener"><b>Crossref ↗</b></a><p class="small muted" style="margin:4px 0 0">Registro de DOI; permite verificar que una publicación existe y obtener sus datos.</p></div>
+          <div class="card" style="margin-bottom:10px"><a href="https://doaj.org/" target="_blank" rel="noopener"><b>DOAJ ↗</b></a><p class="small muted" style="margin:4px 0 0">Directorio de revistas de acceso abierto revisadas por pares.</p></div>
+          <div class="card" style="margin-bottom:10px"><a href="https://pmc.ncbi.nlm.nih.gov/" target="_blank" rel="noopener"><b>PubMed Central ↗</b></a><p class="small muted" style="margin:4px 0 0">Archivo de texto completo; incluye la revisión de Scheidt et al. (2020).</p></div>
+          <div class="card" style="margin-bottom:10px"><a href="https://www.frontiersin.org/" target="_blank" rel="noopener"><b>Frontiers ↗</b></a><p class="small muted" style="margin:4px 0 0">Editorial de acceso abierto donde se publicaron dos de las revisiones base.</p></div>
+          <div class="card" style="margin-bottom:10px"><a href="https://www.redalyc.org/" target="_blank" rel="noopener"><b>Redalyc ↗</b></a> · <a href="https://scielo.org/es/" target="_blank" rel="noopener"><b>SciELO ↗</b></a><p class="small muted" style="margin:4px 0 0">Repositorios latinoamericanos de revistas científicas en español.</p></div>
+          <div class="card"><a href="https://www.inegi.org.mx/programas/endutih/2024/" target="_blank" rel="noopener"><b>INEGI · ENDUTIH 2024 ↗</b></a><p class="small muted" style="margin:4px 0 0">Datos oficiales sobre el uso de tecnologías de la información en México.</p></div>
+        </div>
+        <div>
+          <h4>Plataformas y herramientas oficiales</h4>
+          <div class="grid g2" id="extLinks"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ======================= PIE ======================= -->
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="logo" href="#inicio"><span class="mark">BL</span><span>BRANDLAB — Branding Personal Digital<small>BLUE DIGITAL RESEARCH LAB</small></span></a>
+        <p style="margin-top:16px">Plataforma académica de investigación y aprendizaje sobre cómo las personas construyen, gestionan y posicionan su marca personal en entornos digitales.</p>
+        <p class="small"><b>Nota sobre metodología y datos.</b> El contenido teórico se apoya en las fuentes citadas. Los ejemplos ilustrativos y los datos marcados como demostrativos son ficticios. La encuesta de campo está pendiente de aplicación y el sitio no presenta resultados empíricos inventados. Las herramientas guardan información solo en el navegador del visitante (<i>localStorage</i>) y no envían datos a ningún servidor.</p>
+      </div>
+      <div><h4>Capítulos</h4><ul>
+        <li><a href="#cap01">01 · Introducción</a></li><li><a href="#cap02">02 · Conceptualización</a></li><li><a href="#cap03">03 · Branding digital</a></li><li><a href="#cap04">04 · Plataformas</a></li><li><a href="#cap05">05 · Posicionamiento</a></li><li><a href="#cap06">06 · Imagen y comunicación</a></li><li><a href="#cap07">07 · Tecnología e IA</a></li><li><a href="#cap08">08 · Medición y casos</a></li><li><a href="#cap09">09 · Campo y conclusiones</a></li></ul></div>
+      <div><h4>Biblioteca académica</h4><ul><li><a href="#referencias">Tarjetas de referencias</a></li><li><a href="#apaList">Referencias APA 7</a></li><li><a href="#laboratorio">Laboratorio interactivo</a></li></ul>
+        <h4 style="margin-top:18px">Créditos gráficos</h4><p class="small">Ilustraciones, diagramas y mockups vectoriales originales creados para este sitio. Las plataformas se representan con monogramas, no con sus logotipos. Tipografías Manrope e Inter (Google Fonts, licencia SIL Open Font).</p></div>
+      <div><h4>Actualización</h4><p class="small">Contenido actualizado el 27 de noviembre de 2026.</p><button class="btn btn-o btn-sm" id="resetAll" type="button">Borrar mis datos del sitio</button></div>
+    </div>
+    <p class="small" style="border-top:1px solid var(--lineDark);margin-top:40px;padding-top:20px;color:var(--gray)">Este sitio tiene fines exclusivamente académicos e informativos. Las marcas y plataformas mencionadas pertenecen a sus respectivos titulares y se citan solo con fines de análisis. BRANDLAB · Investigación · Estrategia · Tecnología · Innovación.</p>
+  </div>
+</footer>
+<button class="totop" id="totop" aria-label="Volver al inicio">↑</button>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var esc=function(t){return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+/* Almacenamiento local con protección de errores */
+var store={get:function(k,d){try{var v=localStorage.getItem("brandlab_"+k);return v?JSON.parse(v):d}catch(e){return d}},
+           set:function(k,v){try{localStorage.setItem("brandlab_"+k,JSON.stringify(v))}catch(e){}},
+           del:function(k){try{localStorage.removeItem("brandlab_"+k)}catch(e){}}};
+
+function copyText(t,cb){try{navigator.clipboard.writeText(t).then(function(){cb(true)},function(){cb(fallbackCopy(t))})}catch(e){cb(fallbackCopy(t))}}
+function fallbackCopy(t){try{var ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();var ok=document.execCommand("copy");ta.remove();return ok}catch(e){return false}}
+/* ---------------- Navegación ---------------- */
+var burger=$("#burger"),menu=$("#menu"),ddBtn=$("#ddBtn"),ddPanel=$("#ddPanel");
+burger.addEventListener("click",function(){var o=menu.classList.toggle("open");burger.setAttribute("aria-expanded",o)});
+ddBtn.addEventListener("click",function(e){e.stopPropagation();var o=ddPanel.classList.toggle("open");ddBtn.setAttribute("aria-expanded",o)});
+document.addEventListener("click",function(e){if(!e.target.closest(".dd")){ddPanel.classList.remove("open");ddBtn.setAttribute("aria-expanded","false")}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){ddPanel.classList.remove("open");ddBtn.setAttribute("aria-expanded","false");menu.classList.remove("open");burger.setAttribute("aria-expanded","false")}});
+$$("#menu a").forEach(function(a){a.addEventListener("click",function(){menu.classList.remove("open");ddPanel.classList.remove("open");burger.setAttribute("aria-expanded","false");ddBtn.setAttribute("aria-expanded","false")})});
+
+var prog=$("#progress"),totop=$("#totop");
+function onScroll(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight,p=max>0?h.scrollTop/max*100:0;prog.style.width=p+"%";prog.setAttribute("aria-valuenow",Math.round(p));totop.classList.toggle("show",h.scrollTop>700)}
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+totop.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});
+
+/* Capítulos visitados */
+var visited=store.get("visited",[]);
+function paintVisited(){$("#visitCount").textContent=visited.length;$$(".dd-panel a").forEach(function(a){a.classList.toggle("visited",visited.indexOf(a.dataset.chap)>-1)})}
+paintVisited();
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var id=en.target.dataset.chap;if(visited.indexOf(id)<0){visited.push(id);store.set("visited",visited);paintVisited()}}})},{threshold:.25});
+  $$(".chapter").forEach(function(s){io.observe(s)});
+  var rv=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");rv.unobserve(en.target)}})},{threshold:.15});
+  $$(".reveal").forEach(function(el){rv.observe(el)});
+}else{$$(".reveal").forEach(function(el){el.classList.add("in")})}
+
+/* ---------------- Datos ---------------- */
+var GLOS=[
+ {t:"Branding personal",d:"Proceso estratégico de crear, posicionar y mantener una impresión positiva de uno mismo, basado en una combinación única de características individuales que transmite una promesa a una audiencia (Gorbatov et al., 2018).",c:"#cap02"},
+ {t:"Marca personal",d:"Resultado del branding personal: la percepción que otros tienen de una persona. Scheidt et al. (2020) proponen el término marca humana para referirse a ese resultado de forma general.",c:"#cap02"},
+ {t:"Identidad digital",d:"Conjunto de perfiles, datos y contenidos que representan a una persona en Internet. Se forma con lo que la persona publica y con lo que otros publican sobre ella (Labrecque et al., 2011).",c:"#cap03"},
+ {t:"Huella digital",d:"Rastro que deja la actividad en línea. Es activa cuando se comparte algo de forma voluntaria y pasiva cuando los datos se recogen sin una acción directa del usuario.",c:"#cap03"},
+ {t:"Posicionamiento",d:"Lugar que ocupa una persona en la mente de su audiencia en comparación con otros profesionales; se construye con diferenciación y constancia.",c:"#cap05"},
+ {t:"Engagement",d:"Nivel de participación de la audiencia con un contenido (reacciones, comentarios, compartidos, guardados). Suele expresarse como tasa: interacciones ÷ alcance × 100.",c:"#cap08"},
+ {t:"Storytelling",d:"Uso de historias para comunicar una idea. En la marca personal se vincula con la identidad narrativa, uno de los ingredientes clave señalados por Scheidt et al. (2020).",c:"#cap05"},
+ {t:"KPI",d:"Key Performance Indicator: métrica elegida porque muestra el avance hacia un objetivo específico, por ejemplo clics al portafolio si la meta es conseguir clientes.",c:"#cap08"},
+ {t:"Propuesta de valor",d:"Declaración breve de qué beneficio ofrece una persona, a quién y por qué es distinta. Combina fortalezas, habilidades demostrables y beneficios para la audiencia.",c:"#cap05"},
+ {t:"Reputación digital",d:"Opinión colectiva sobre una persona formada a partir de su actividad en línea y de lo que otros dicen de ella; se basa en la credibilidad y la confianza.",c:"#cap06"},
+ {t:"Colapso de contextos",d:"Situación en la que públicos distintos (familia, amigos, empleadores) ven el mismo contenido en una red social, descrita por Marwick y boyd (2011).",c:"#cap01"},
+ {t:"Alcance",d:"Número de cuentas únicas que vieron un contenido. No es lo mismo que impresiones, que cuentan cada vez que se mostró.",c:"#cap08"}
+];
+var PLAT={
+ "LinkedIn":{obj:"Red profesional para empleo, reclutamiento y networking.",aud:"Profesionales, reclutadores, empresas y estudiantes próximos a egresar.",fmt:"Publicaciones de texto, artículos, documentos, imágenes y video.",ven:"Alta credibilidad; orientado a oportunidades laborales.",des:"Tono formal; menor espacio para la creatividad visual.",app:"Perfil profesional completo, liderazgo de opinión y contactos del sector."},
+ "Instagram":{obj:"Compartir imagen y video con una comunidad.",aud:"Público general, con fuerte presencia de jóvenes y perfiles creativos.",fmt:"Fotos, carruseles, Reels, historias y transmisiones en vivo.",ven:"Identidad visual fuerte y cercanía con la audiencia.",des:"Exige constancia visual y mezcla fácilmente lo personal.",app:"Portafolio visual, procesos de trabajo y comunidad."},
+ "TikTok":{obj:"Entretenimiento y descubrimiento de contenido.",aud:"Mayormente joven y con intereses muy diversos.",fmt:"Video vertical corto, directos y carruseles de fotos.",ven:"Gran potencial de alcance; el feed no depende directamente de los seguidores.",des:"Alcance inestable y tendencias pasajeras.",app:"Divulgación breve, storytelling y series temáticas."},
+ "Facebook":{obj:"Conexión social, grupos y comunidades.",aud:"Amplia y multigeneracional.",fmt:"Publicaciones, grupos, eventos, video y páginas.",ven:"Fuerte para comunidades locales y grupos de interés.",des:"Mezcla de vida personal y profesional.",app:"Grupos temáticos, negocio local y eventos."},
+ "YouTube":{obj:"Publicar video que puede buscarse y consultarse por años.",aud:"Personas que buscan aprender o entretenerse sobre un tema.",fmt:"Video largo, Shorts y transmisiones en vivo.",ven:"Permanencia del contenido y autoridad temática.",des:"Mayor inversión de tiempo y producción.",app:"Tutoriales, divulgación experta y cursos."}
+};
+var CRIT=[["obj","Objetivo"],["aud","Audiencia"],["fmt","Formatos"],["ven","Ventajas"],["des","Desventajas"],["app","Aplicaciones profesionales"]];
+var TOOLS=[
+ {n:"Canva",c:"diseño",d:"Diseño gráfico con plantillas para redes, presentaciones y documentos.",u:"https://www.canva.com/"},
+ {n:"Adobe Express",c:"diseño",d:"Creación rápida de gráficos, videos cortos y contenido para redes.",u:"https://www.adobe.com/express/"},
+ {n:"ChatGPT",c:"ia",d:"Asistente de IA generativa para redactar borradores y generar ideas.",u:"https://chatgpt.com/"},
+ {n:"Claude",c:"ia",d:"Asistente de IA para escribir, resumir y revisar textos.",u:"https://claude.ai/"},
+ {n:"CapCut",c:"video",d:"Edición de video para formatos verticales, con subtítulos automáticos.",u:"https://www.capcut.com/"},
+ {n:"Notion",c:"organización",d:"Espacio de trabajo para notas, bases de datos y calendario editorial.",u:"https://www.notion.com/"},
+ {n:"Trello",c:"organización",d:"Tableros tipo kanban para organizar ideas y tareas de contenido.",u:"https://trello.com/"},
+ {n:"Meta Business Suite",c:"analítica",d:"Gestión y estadísticas de páginas de Facebook y cuentas de Instagram.",u:"https://business.facebook.com/"},
+ {n:"Google Analytics",c:"analítica",d:"Analítica de tráfico para un sitio web o portafolio propio.",u:"https://analytics.google.com/"},
+ {n:"Buffer",c:"organización",d:"Programación de publicaciones en varias redes desde un panel.",u:"https://buffer.com/"}
+];
+var CAT_IC={"diseño":"✎","video":"▶","ia":"✦","organización":"▦","analítica":"▲"};
+
+/* ---------------- Catálogo de herramientas ---------------- */
+function paintTools(f){$("#toolGrid").innerHTML=TOOLS.filter(function(t){return f==="todas"||t.c===f}).map(function(t){return '<div class="card"><div class="row" style="margin-bottom:8px"><span class="pbadge" style="background:#1769AA">'+CAT_IC[t.c]+'</span><div><h4 style="margin:0">'+esc(t.n)+'</h4><span class="tag">'+t.c+'</span></div></div><p class="small">'+esc(t.d)+'</p><a class="small" href="'+t.u+'" target="_blank" rel="noopener">Sitio oficial ↗</a></div>'}).join("")}
+paintTools("todas");
+$$("#toolFilters button").forEach(function(b){b.addEventListener("click",function(){$$("#toolFilters button").forEach(function(x){x.setAttribute("aria-pressed","false");x.classList.remove("btn-p");x.classList.add("btn-o")});b.setAttribute("aria-pressed","true");b.classList.add("btn-p");b.classList.remove("btn-o");paintTools(b.dataset.f)})});
+$("#toolFilters button").classList.add("btn-p");
+
+/* ---------------- Calculadora KPI ---------------- */
+function num(id){return Math.max(0,parseFloat($(id).value)||0)}
+function pct(a,b){return b>0?(a/b*100).toFixed(1)+" %":"—"}
+function kpi(){var al=num("#kAl"),im=num("#kIm"),it=num("#kIn"),se=num("#kSe"),cl=num("#kCl"),co=num("#kCo");
+ var rows=[["ER por alcance",pct(it,al)],["ER por seguidores",pct(it,se)],["CTR",pct(cl,im)],["Tasa de conversión",pct(co,cl)]];
+ $("#kOut").innerHTML=rows.map(function(r){return '<div class="kpi"><div class="n" style="font-size:1.5rem">'+r[1]+'</div><div class="l">'+r[0]+'</div></div>'}).join("")}
+["#kAl","#kIm","#kIn","#kSe","#kCl","#kCo"].forEach(function(i){$(i).addEventListener("input",kpi)});kpi();
+
+/* ---------------- Barras genéricas ---------------- */
+function bars(el,data,suffix,max){max=max||Math.max.apply(null,data.map(function(d){return d[1]}).concat([1]));
+ el.innerHTML=data.map(function(d){var w=max>0?d[1]/max*100:0;return '<div class="bar-row"><span>'+esc(d[0])+'</span><div class="bar"><span style="width:'+w+'%"></span></div><span class="v">'+d[1]+(suffix||"")+'</span></div>'}).join("")}
+bars($("#dashWeeks"),[["Semana 1",1600],["Semana 2",1950],["Semana 3",2300],["Semana 4",2550]],"");
+bars($("#dashTypes"),[["Carrusel",7.8],["Video corto",6.9],["Texto",4.2],["Imagen",5.1]]," %");
+
+/* ---------------- Glosario ---------------- */
+function paintGlos(q){q=(q||"").trim().toLowerCase();var norm=function(s){return s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()};var nq=norm(q);
+ var list=GLOS.filter(function(g){return !nq||norm(g.t).indexOf(nq)>-1||norm(g.d).indexOf(nq)>-1});
+ $("#glosCount").textContent=list.length+" de "+GLOS.length+" conceptos";
+ if(!list.length){$("#glosList").innerHTML='<p>No se encontraron conceptos con “'+esc(q)+'”.</p>';return}
+ $("#glosList").innerHTML=list.map(function(g,i){var t=esc(g.t);if(nq){var idx=norm(g.t).indexOf(nq);if(idx>-1)t=esc(g.t.slice(0,idx))+"<mark>"+esc(g.t.slice(idx,idx+q.length))+"</mark>"+esc(g.t.slice(idx+q.length))}
+  return '<div class="glos-item'+(nq&&list.length<4?" open":"")+'"><button type="button" aria-expanded="'+(nq&&list.length<4)+'"><span>'+t+'</span><span aria-hidden="true">+</span></button><div class="gb">'+esc(g.d)+' <a href="'+g.c+'">Ver en el capítulo →</a></div></div>'}).join("");
+ $$("#glosList .glos-item button").forEach(function(b){b.addEventListener("click",function(){var it=b.parentNode;var o=it.classList.toggle("open");b.setAttribute("aria-expanded",o)})})}
+$("#glosSearch").addEventListener("input",function(e){paintGlos(e.target.value)});paintGlos("");
+
+/* ---------------- Comparador ---------------- */
+var names=Object.keys(PLAT),opts=names.map(function(n){return "<option>"+n+"</option>"}).join("");
+$("#cmpA").innerHTML=opts;$("#cmpB").innerHTML=opts;$("#cmpB").value="Instagram";
+function cmp(){var a=$("#cmpA").value,b=$("#cmpB").value;$("#cmpHA").textContent=a;$("#cmpHB").textContent=b;
+ $("#cmpBody").innerHTML=CRIT.map(function(c){return "<tr><td><b>"+c[1]+"</b></td><td>"+esc(PLAT[a][c[0]])+"</td><td>"+esc(PLAT[b][c[0]])+"</td></tr>"}).join("")+(a===b?'<tr><td colspan="3"><i>Elige dos plataformas distintas para comparar.</i></td></tr>':"")}
+$("#cmpA").addEventListener("change",cmp);$("#cmpB").addEventListener("change",cmp);cmp();
+
+/* ---------------- Quiz ---------------- */
+var Q=[
+ {q:"Según Gorbatov et al. (2018), el branding personal es principalmente…",o:["Un logotipo personal","Un proceso estratégico para crear, posicionar y mantener una impresión positiva de uno mismo","La cantidad de seguidores en redes","Un sinónimo de publicidad pagada"],a:1,e:"Los autores lo definen como un proceso estratégico, no como un elemento gráfico ni como popularidad.",ch:"#cap02"},
+ {q:"¿Cuál es la diferencia entre marca personal y branding personal?",o:["No existe diferencia","La marca personal es el proceso y el branding el resultado","La marca personal es la percepción (resultado) y el branding personal es el proceso","Ambos se refieren solo a empresas"],a:2,e:"La marca es lo que perciben los demás; el branding es lo que la persona hace de forma estratégica para influir en esa percepción.",ch:"#cap02"},
+ {q:"¿A quién se atribuye el término moderno “personal branding” en 1997?",o:["Erving Goffman","Tom Peters, en Fast Company","Tim O’Reilly","Simon Sinek"],a:1,e:"Tom Peters publicó “The Brand Called You” en Fast Company en agosto de 1997.",ch:"#cap02"},
+ {q:"Un comentario que publicas de forma voluntaria forma parte de tu…",o:["Huella digital pasiva","Huella digital activa","Privacidad","Identidad visual"],a:1,e:"La huella activa es la información que compartes por decisión propia; la pasiva se recoge sin una acción directa.",ch:"#cap03"},
+ {q:"¿Qué describe mejor el “colapso de contextos” (Marwick y boyd, 2011)?",o:["Que una red social deje de funcionar","Que públicos distintos vean el mismo contenido","Que se pierdan seguidores","Que el algoritmo cambie"],a:1,e:"Ocurre cuando familia, amigos y empleadores comparten el mismo espacio y ven lo mismo.",ch:"#cap01"},
+ {q:"Si tu objetivo es atraer reclutadores, ¿qué plataforma es la más adecuada como base?",o:["TikTok","LinkedIn","Facebook","Ninguna"],a:1,e:"LinkedIn está orientada a la trayectoria profesional, el empleo y el networking.",ch:"#cap04"},
+ {q:"Una propuesta de valor sólida combina…",o:["Fortalezas, habilidades demostrables y beneficios para la audiencia","Solo una lista de virtudes","El número de seguidores y likes","Colores y tipografía"],a:0,e:"Sin beneficios es una lista de virtudes; sin habilidades demostrables es solo una promesa.",ch:"#cap05"},
+ {q:"Una publicación tuvo 2,000 de alcance y 150 interacciones. ¿Cuál es su ER por alcance?",o:["1.5 %","7.5 %","13.3 %","75 %"],a:1,e:"150 ÷ 2,000 × 100 = 7.5 %.",ch:"#cap08"},
+ {q:"¿Cuál es la diferencia entre alcance e impresiones?",o:["Son lo mismo","El alcance cuenta cuentas únicas; las impresiones, todas las veces que se mostró","Las impresiones cuentan solo los clics","El alcance solo existe en LinkedIn"],a:1,e:"Una misma persona puede generar varias impresiones, pero cuenta una sola vez en el alcance.",ch:"#cap08"},
+ {q:"¿Cuál es la práctica más recomendable al usar IA generativa para tu marca?",o:["Publicar sin revisar lo que genere","Usarla como asistente y verificar los datos manteniendo la voz propia","Evitar cualquier herramienta digital","Pedirle que invente logros"],a:1,e:"La IA puede ayudar con la forma, pero el contenido, las experiencias y los datos deben ser propios y verificados.",ch:"#cap07"}
+];
+var qi=0,score=0,answered=false;
+function qRender(){if(qi>=Q.length){var p=Math.round(score/Q.length*100),msg=p>=80?"¡Excelente dominio de los conceptos!":p>=60?"Buen trabajo; repasa los capítulos donde fallaste.":"Te conviene repasar los capítulos antes de volver a intentarlo.";
+  $("#qProg").textContent="Resultado";$("#qBar").style.width="100%";
+  $("#qBox").innerHTML='<div class="card" style="text-align:center"><div class="kpi" style="display:inline-block;min-width:200px"><div class="n">'+score+' / '+Q.length+'</div><div class="l">'+p+' % de aciertos</div></div><p style="margin-top:14px">'+msg+'</p><button class="btn btn-p" id="qRetry" type="button">Volver a intentarlo</button></div>';
+  $("#qRetry").addEventListener("click",function(){qi=0;score=0;qRender()});store.set("quizBest",Math.max(store.get("quizBest",0),score));return}
+ var it=Q[qi];answered=false;$("#qProg").textContent="Pregunta "+(qi+1)+" de "+Q.length+" · Aciertos: "+score;$("#qBar").style.width=(qi/Q.length*100)+"%";
+ $("#qBox").innerHTML='<h4 style="font-size:1.1rem">'+esc(it.q)+'</h4>'+it.o.map(function(o,i){return '<button class="q-opt" type="button" data-i="'+i+'">'+String.fromCharCode(65+i)+'. '+esc(o)+'</button>'}).join("")+'<div class="q-fb" id="qFb"></div><div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn btn-p" id="qNext" type="button" disabled>Siguiente →</button></div>';
+ $$("#qBox .q-opt").forEach(function(b){b.addEventListener("click",function(){if(answered)return;answered=true;var i=+b.dataset.i,ok=i===it.a;if(ok)score++;
+  $$("#qBox .q-opt").forEach(function(x){x.disabled=true;if(+x.dataset.i===it.a)x.classList.add("correct")});if(!ok)b.classList.add("wrong");
+  var fb=$("#qFb");fb.style.display="block";fb.innerHTML="<b>"+(ok?"✔ Correcto.":"✖ Incorrecto.")+"</b> "+esc(it.e)+' <a href="'+it.ch+'">Repasar</a>';$("#qNext").disabled=false;$("#qProg").textContent="Pregunta "+(qi+1)+" de "+Q.length+" · Aciertos: "+score})});
+ $("#qNext").addEventListener("click",function(){qi++;qRender()})}
+qRender();
+
+/* ---------------- Simulador ---------------- */
+$("#simPlat").innerHTML=names.concat(["Sitio web propio","GitHub","Behance"]).map(function(n){return '<label><input type="checkbox" value="'+n+'">'+n+'</label>'}).join("");
+var SIM_F=["simName","simVal","simFor","simHab","simInt","simPub","simProp"];
+function simLoad(){var d=store.get("sim",null);if(!d)return;SIM_F.forEach(function(f){if(d[f])$("#"+f).value=d[f]});$$("#simPlat input").forEach(function(c){c.checked=(d.plat||[]).indexOf(c.value)>-1});simShow(d)}
+function chips(s){return s.split(",").map(function(x){return x.trim()}).filter(Boolean).map(function(x){return "<i>"+esc(x)+"</i>"}).join("")||"<i>—</i>"}
+function simShow(d){var plat=(d.plat||[]);var tips=[];if(!d.simProp)tips.push("Redacta tu propuesta de valor con la fórmula del capítulo 5.");if(plat.length>3)tips.push("Elegiste más de tres plataformas; considera empezar con menos para mantener la constancia.");if(!plat.length)tips.push("Selecciona al menos una plataforma principal.");if(plat.indexOf("LinkedIn")<0)tips.push("Si buscas empleo, LinkedIn suele ser un buen punto de partida.");
+ $("#simOut").innerHTML='<div class="ficha" id="fichaPrint"><div class="fh"><span class="eyebrow" style="color:var(--cyan)">Ficha de identidad · BRANDLAB</span><h4>'+esc(d.simName||"Mi marca personal")+'</h4><p style="margin:6px 0 0;color:#dbe8f5">'+esc(d.simProp||"Propuesta de valor pendiente")+'</p></div><div class="fb">'+
+ '<div><span>Valores</span><div class="chipline">'+chips(d.simVal||"")+'</div></div><div><span>Fortalezas</span><div class="chipline">'+chips(d.simFor||"")+'</div></div>'+
+ '<div><span>Habilidades</span><div class="chipline">'+chips(d.simHab||"")+'</div></div><div><span>Intereses</span><div class="chipline">'+chips(d.simInt||"")+'</div></div>'+
+ '<div><span>Público objetivo</span><p style="margin:4px 0 0">'+esc(d.simPub||"—")+'</p></div><div><span>Plataformas</span><div class="chipline">'+(plat.map(function(p){return "<i>"+esc(p)+"</i>"}).join("")||"<i>—</i>")+'</div></div></div>'+
+ (tips.length?'<div style="padding:0 20px 18px"><span style="font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--mid)">SUGERENCIAS</span><ul class="small" style="margin:6px 0 0;padding-left:18px">'+tips.map(function(t){return "<li>"+t+"</li>"}).join("")+'</ul></div>':"")+
+ '</div><div class="row" style="margin-top:12px"><button class="btn btn-o btn-sm" type="button" id="simPrint">Copiar ficha como texto</button><span class="small" style="color:var(--gray)">Guardada solo en este navegador.</span></div>';
+ $("#simPrint").addEventListener("click",function(){var txt="FICHA DE IDENTIDAD — "+(d.simName||"Mi marca personal")+"\nPropuesta de valor: "+(d.simProp||"—")+"\nValores: "+(d.simVal||"—")+"\nFortalezas: "+(d.simFor||"—")+"\nHabilidades: "+(d.simHab||"—")+"\nIntereses: "+(d.simInt||"—")+"\nPúblico objetivo: "+(d.simPub||"—")+"\nPlataformas: "+(plat.join(", ")||"—");var b=$("#simPrint");copyText(txt,function(ok){b.textContent=ok?"Ficha copiada ✓":"No se pudo copiar"})})}
+$("#simForm").addEventListener("submit",function(e){e.preventDefault();var d={};SIM_F.forEach(function(f){d[f]=$("#"+f).value.trim()});d.plat=$$("#simPlat input:checked").map(function(c){return c.value});store.set("sim",d);simShow(d)});
+$("#simReset").addEventListener("click",function(){$("#simForm").reset();store.del("sim");$("#simOut").innerHTML='<div class="card"><p style="margin:0">Formulario limpio. Completa los campos para generar una nueva ficha.</p></div>'});
+simLoad();
+
+/* ---------------- Planificador ---------------- */
+var PCOL={Educar:"#1769AA",Mostrar:"#1E9E6A",Opinar:"#C98A12",Conectar:"#39C5D8"};
+$("#pPlat").innerHTML=names.concat(["Sitio web propio"]).map(function(n){return "<option>"+n+"</option>"}).join("");
+var plan=store.get("plan",[]),now=new Date(),cy=now.getFullYear(),cm=now.getMonth();
+var MES=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+$("#pDate").value=iso(now);
+function paintCal(){$("#calTitle").textContent=MES[cm]+" "+cy;var first=new Date(cy,cm,1),start=(first.getDay()+6)%7,days=new Date(cy,cm+1,0).getDate();
+ var h=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"].map(function(d){return '<div class="dh">'+d+'</div>'}).join("");
+ for(var i=0;i<42;i++){var d=new Date(cy,cm,i-start+1),k=iso(d),evs=plan.filter(function(p){return p.date===k});
+  h+='<div class="day'+(d.getMonth()!==cm?" out":"")+'"><span class="dn">'+d.getDate()+'</span>'+evs.map(function(p){return '<span class="ev" style="background:'+PCOL[p.pilar]+'" title="'+esc(p.plat+" · "+p.tema+" · "+p.fmt)+'">'+esc(p.plat.slice(0,2)+" · "+p.tema)+'</span>'}).join("")+'</div>';
+  if(i===34&&new Date(cy,cm,i-start+2).getMonth()!==cm)break}
+ $("#cal").innerHTML=h;
+ var sorted=plan.slice().sort(function(a,b){return a.date<b.date?-1:1});
+ $("#planBody").innerHTML=sorted.length?sorted.map(function(p){return "<tr><td>"+p.date.split("-").reverse().join("/")+"</td><td>"+esc(p.plat)+"</td><td>"+esc(p.tema)+'</td><td><span class="tag" style="background:'+PCOL[p.pilar]+';color:#fff">'+p.pilar+"</span></td><td>"+esc(p.fmt)+"</td><td>"+esc(p.obj)+'</td><td><button class="btn btn-o btn-sm" type="button" data-id="'+p.id+'" aria-label="Eliminar publicación">✕</button></td></tr>'}).join(""):'<tr><td colspan="7"><i>Aún no hay publicaciones. Agrega una o carga el ejemplo.</i></td></tr>';
+ $$("#planBody button").forEach(function(b){b.addEventListener("click",function(){plan=plan.filter(function(p){return String(p.id)!==b.dataset.id});store.set("plan",plan);paintCal()})})}
+$("#calPrev").addEventListener("click",function(){cm--;if(cm<0){cm=11;cy--}paintCal()});
+$("#calNext").addEventListener("click",function(){cm++;if(cm>11){cm=0;cy++}paintCal()});
+$("#planForm").addEventListener("submit",function(e){e.preventDefault();var t=$("#pTema").value.trim(),dt=$("#pDate").value;if(!t||!dt)return;
+ plan.push({id:Date.now(),date:dt,plat:$("#pPlat").value,tema:t,pilar:$("#pPilar").value,fmt:$("#pFmt").value,obj:$("#pObj").value});store.set("plan",plan);
+ var p=dt.split("-");cy=+p[0];cm=+p[1]-1;$("#pTema").value="";paintCal()});
+$("#planDemo").addEventListener("click",function(){var base=new Date(cy,cm,1),ex=[[3,"LinkedIn","3 aprendizajes de mi servicio social","Mostrar","Artículo","Interacción"],[6,"Instagram","Paleta y tipografía de mi portafolio","Mostrar","Carrusel","Alcance"],[10,"TikTok","Fórmula BUSCARV en 30 segundos","Educar","Video corto","Alcance"],[14,"LinkedIn","Opinión: IA en la contabilidad","Opinar","Imagen","Interacción"],[18,"YouTube","Tutorial: inventario en hojas de cálculo","Educar","Video corto","Tráfico"],[22,"Instagram","Pregunta: ¿qué herramienta usas?","Conectar","Historia","Comunidad"],[26,"LinkedIn","Descarga mi plantilla gratuita","Educar","Imagen","Conversión"]];
+ ex.forEach(function(x,i){plan.push({id:Date.now()+i,date:iso(new Date(base.getFullYear(),base.getMonth(),x[0])),plat:x[1],tema:x[2],pilar:x[3],fmt:x[4],obj:x[5]})});store.set("plan",plan);paintCal()});
+$("#planClear").addEventListener("click",function(){plan=[];store.set("plan",plan);paintCal()});
+paintCal();
+
+/* ---------------- Presencia digital ---------------- */
+var PRES=[
+ ["Coherencia visual","Uso la misma foto, nombre y estilo visual en mis perfiles principales.","Unifica foto de perfil, nombre de usuario y paleta en todas tus redes profesionales."],
+ ["Claridad del perfil","Mi biografía explica en una frase qué hago y para quién.","Reescribe tu biografía con la fórmula de propuesta de valor del capítulo 5."],
+ ["Consistencia del contenido","Publico con cierta regularidad sobre temas relacionados con mis pilares.","Define de 3 a 4 pilares y planifica al menos una publicación semanal en el calendario."],
+ ["Identidad profesional","Mis perfiles muestran evidencia de mis habilidades (proyectos, logros, certificados).","Agrega un proyecto o logro concreto a tu perfil principal este mes."],
+ ["Reputación","Si alguien busca mi nombre, encontraría información que apoya mi imagen profesional.","Busca tu nombre en Internet y revisa o archiva publicaciones que contradigan tu marca."],
+ ["Seguridad digital","Reviso la privacidad de mis cuentas y uso verificación en dos pasos.","Activa la verificación en dos pasos y revisa quién puede ver tus datos personales."]
+];
+var presSaved=store.get("pres",{});
+$("#presForm").innerHTML=PRES.map(function(p,i){var v=presSaved[i]||3;return '<div class="field"><label for="pr'+i+'"><b style="color:var(--cyan)">'+p[0]+'.</b> '+p[1]+'</label><div class="row"><input type="range" min="1" max="5" value="'+v+'" id="pr'+i+'" style="flex:1"><span class="tag" id="prv'+i+'">'+v+'</span></div></div>'}).join("");
+PRES.forEach(function(p,i){$("#pr"+i).addEventListener("input",function(e){$("#prv"+i).textContent=e.target.value})});
+$("#presBtn").addEventListener("click",function(){var vals=PRES.map(function(p,i){return +$("#pr"+i).value}),tot=vals.reduce(function(a,b){return a+b},0),pc=Math.round((tot-6)/24*100);var sv={};vals.forEach(function(v,i){sv[i]=v});store.set("pres",sv);
+ var lvl=pc>=75?["Presencia sólida","Tu presencia parece organizada; mantén la revisión periódica."]:pc>=45?["Presencia en desarrollo","Tienes una base; trabaja primero en las dimensiones con menor puntuación."]:["Presencia inicial","Es un buen momento para planificar tu marca desde cero."];
+ var low=vals.map(function(v,i){return [v,i]}).sort(function(a,b){return a[0]-b[0]}).filter(function(x){return x[0]<=3}).slice(0,3);
+ $("#presOut").innerHTML='<div class="grid g2"><div class="card"><div class="kpi" style="border:0;padding:0;background:none"><div class="n">'+pc+' / 100</div><div class="l">'+lvl[0]+'</div></div><p class="small" style="margin-top:10px">'+lvl[1]+'</p><div id="presBars"></div></div><div class="card"><h4>Recomendaciones</h4>'+(low.length?'<ul class="small" style="padding-left:18px">'+low.map(function(x){return "<li><b>"+PRES[x[1]][0]+":</b> "+PRES[x[1]][2]+"</li>"}).join("")+"</ul>":'<p class="small">Todas tus dimensiones están por encima de 3. Revisa tu presencia cada seis meses.</p>')+'<p class="small" style="color:var(--gray)">Resultado orientativo; no es una evaluación validada científicamente.</p></div></div>';
+ bars($("#presBars"),PRES.map(function(p,i){return [p[0],vals[i]]}),"",5)});
+
+/* ---------------- Encuesta ---------------- */
+var DEMO=(function(){var r=[],seed=7;function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}
+ var E=["18–20","21–23","24–26","27 o más"],C=["Sí, y sé explicarlo","Lo he escuchado","No"],P=["LinkedIn","Instagram","TikTok","Facebook","YouTube","Otra"],S=["Sí","A veces","No"],B=["Sí, en el último año","Sí, hace más de un año","Nunca"],I=["Con frecuencia","A veces","Nunca"],R=["Falta de tiempo","No sé por dónde empezar","Privacidad","No lo considero necesario"];
+ function pick(a,w){var x=rnd(),s=0;for(var i=0;i<a.length;i++){s+=w[i];if(x<s)return a[i]}return a[a.length-1]}
+ for(var i=0;i<40;i++)r.push({edad:pick(E,[.3,.45,.17,.08]),conoce:pick(C,[.3,.5,.2]),plat:P.filter(function(p,j){return rnd()<[.35,.85,.6,.55,.4,.1][j]}),profesional:pick(S,[.25,.4,.35]),busqueda:pick(B,[.4,.25,.35]),coherencia:1+Math.floor(rnd()*5),ia:pick(I,[.3,.5,.2]),barrera:pick(R,[.35,.35,.15,.15])});return r})();
+var resp=store.get("survey",[]),demo=false;
+$("#s6").addEventListener("input",function(e){$("#s6v").textContent=e.target.value});
+function freq(data,key,opts){var c={};opts.forEach(function(o){c[o]=0});data.forEach(function(r){var v=r[key];if(Array.isArray(v))v.forEach(function(x){c[x]=(c[x]||0)+1});else c[v]=(c[v]||0)+1});return c}
+function paintRes(){var data=demo?DEMO:resp;$("#nPart").textContent=resp.length;$("#dataBadge").textContent="Respuestas reales: "+resp.length;$("#demoBanner").style.display=demo?"block":"none";
+ $("#fieldStatus").textContent=resp.length?"en aplicación ("+resp.length+" respuesta"+(resp.length===1?"":"s")+" registrada"+(resp.length===1?"":"s")+" en este navegador)":"pendiente de aplicación";
+ $("#demoToggle").textContent=demo?"Ver datos reales":"Ver ejemplo demostrativo";$("#demoToggle").setAttribute("aria-pressed",demo);
+ if(!data.length){$("#resEmpty").style.display="block";$("#resPanel").style.display="none";return}
+ $("#resEmpty").style.display="none";$("#resPanel").style.display="block";var n=data.length,P=function(x){return Math.round(x/n*100)};
+ var prof=freq(data,"profesional",["Sí","A veces","No"]),bus=freq(data,"busqueda",["Sí, en el último año","Sí, hace más de un año","Nunca"]),coh=(data.reduce(function(a,r){return a+(+r.coherencia)},0)/n).toFixed(1);
+ $("#resKpis").innerHTML=[[n,"Participantes"+(demo?" (demo)":"")],[P(prof["Sí"])+" %","Usa redes con fin profesional"],[P(bus["Nunca"])+" %","Nunca ha buscado su nombre"],[coh+" / 5","Coherencia percibida promedio"]].map(function(k){return '<div class="kpi"><div class="n" style="font-size:1.6rem">'+k[0]+'</div><div class="l">'+k[1]+'</div></div>'}).join("");
+ var pl=freq(data,"plat",["LinkedIn","Instagram","TikTok","Facebook","YouTube","Otra"]);bars($("#resPlat"),Object.keys(pl).map(function(k){return [k,P(pl[k])]})," %",100);
+ var co=freq(data,"conoce",["Sí, y sé explicarlo","Lo he escuchado","No"]),cols=["#1769AA","#39C5D8","#A9B9CC"],acc=0,stops=Object.keys(co).map(function(k,i){var a=acc;acc+=co[k]/n*360;return cols[i]+" "+a+"deg "+acc+"deg"});
+ $("#resPie").style.background="conic-gradient("+stops.join(",")+")";$("#resLegend").innerHTML=Object.keys(co).map(function(k,i){return '<span><i style="background:'+cols[i]+'"></i>'+k+": "+P(co[k])+" %</span>"}).join("");
+ var ia=freq(data,"ia",["Con frecuencia","A veces","Nunca"]);bars($("#resIA"),Object.keys(ia).map(function(k){return [k,P(ia[k])]})," %",100);
+ var br=freq(data,"barrera",["Falta de tiempo","No sé por dónde empezar","Privacidad","No lo considero necesario"]);bars($("#resBar"),Object.keys(br).map(function(k){return [k,P(br[k])]})," %",100);
+ var rows=[["Edad","edad",["18–20","21–23","24–26","27 o más"]],["Conoce el término","conoce",["Sí, y sé explicarlo","Lo he escuchado","No"]],["Uso profesional","profesional",["Sí","A veces","No"]],["Búsqueda de su nombre","busqueda",["Sí, en el último año","Sí, hace más de un año","Nunca"]],["Uso de IA","ia",["Con frecuencia","A veces","Nunca"]],["Barrera","barrera",["Falta de tiempo","No sé por dónde empezar","Privacidad","No lo considero necesario"]]];
+ $("#resTable").innerHTML=rows.map(function(r){var f=freq(data,r[1],r[2]);return r[2].map(function(o,i){return "<tr><td>"+(i?"":"<b>"+r[0]+"</b>")+"</td><td>"+o+"</td><td>"+f[o]+"</td><td>"+P(f[o])+" %</td></tr>"}).join("")}).join("");
+ $("#interp").innerHTML=demo?"<b>Ejemplo de cómo se redactaría:</b> “La plataforma más utilizada fue la que aparece en primer lugar en la gráfica, mientras que el uso profesional de las redes fue menor…”. <i>Este texto es una muestra de redacción con datos ficticios.</i>":"La interpretación se redactará a partir de los datos reales. Como guía, conviene comparar cada resultado con la literatura: por ejemplo, si los participantes reportan baja coherencia entre plataformas, eso coincidiría con los retos de control de la marca en línea descritos por Labrecque et al. (2011)."}
+$("#demoToggle").addEventListener("click",function(){demo=!demo;paintRes()});
+$("#survey").addEventListener("submit",function(e){e.preventDefault();var f=e.target,req=["edad","conoce","profesional","busqueda","ia","barrera"],miss=req.filter(function(k){return !f.elements[k].value});
+ if(miss.length){$("#surveyMsg").textContent="Completa todas las preguntas antes de registrar.";return}
+ resp.push({edad:f.elements.edad.value,conoce:f.elements.conoce.value,plat:$$("#s3 input:checked").map(function(c){return c.value}),profesional:f.elements.profesional.value,busqueda:f.elements.busqueda.value,coherencia:f.elements.coherencia.value,ia:f.elements.ia.value,barrera:f.elements.barrera.value,fecha:new Date().toISOString()});
+ store.set("survey",resp);f.reset();$("#s6v").textContent="3";$("#surveyMsg").textContent="Respuesta registrada en este navegador. ¡Gracias!";demo=false;paintRes()});
+$("#exportCsv").addEventListener("click",function(){if(!resp.length){alertMsg("No hay respuestas reales para exportar.");return}
+ var keys=["fecha","edad","conoce","plat","profesional","busqueda","coherencia","ia","barrera"],csv=[keys.join(",")].concat(resp.map(function(r){return keys.map(function(k){var v=Array.isArray(r[k])?r[k].join(" | "):(r[k]||"");return '"'+String(v).replace(/"/g,'""')+'"'}).join(",")})).join("\n");
+ copyText(csv,function(ok){alertMsg(ok?"CSV copiado: pégalo en una hoja de cálculo.":"No se pudo copiar; tu navegador bloqueó el portapapeles.")})});
+function alertMsg(t){$("#surveyMsg").textContent=t}
+$("#clearSurvey").addEventListener("click",function(){if(!resp.length){alertMsg("No hay respuestas guardadas.");return}if($("#clearSurvey").dataset.confirm!=="1"){$("#clearSurvey").dataset.confirm="1";$("#clearSurvey").textContent="Pulsa otra vez para confirmar";return}
+ resp=[];store.set("survey",resp);$("#clearSurvey").dataset.confirm="";$("#clearSurvey").textContent="Borrar respuestas de este navegador";alertMsg("Respuestas borradas.");paintRes()});
+paintRes();
+
+/* ---------------- Referencias ---------------- */
+var REFS=[
+ {a:"Gorbatov, S., Khapova, S. N., y Lysova, E. I.",y:2018,t:"Personal branding: Interdisciplinary systematic review and research agenda",s:"<i>Frontiers in Psychology, 9</i>, Artículo 2238.",u:"https://doi.org/10.3389/fpsyg.2018.02238",k:"Revisión sistemática",oa:true},
+ {a:"Scheidt, S., Gelhard, C., y Henseler, J.",y:2020,t:"Old practice, but young research field: A systematic bibliographic review of personal branding",s:"<i>Frontiers in Psychology, 11</i>, Artículo 1809.",u:"https://doi.org/10.3389/fpsyg.2020.01809",k:"Revisión sistemática",oa:true,ft:"https://pmc.ncbi.nlm.nih.gov/articles/PMC7433337/"},
+ {a:"Kasperiuniene, J., y Zydziunaite, V.",y:2019,t:"A systematic literature review on professional identity construction in social media",s:"<i>SAGE Open, 9</i>(1).",u:"https://doi.org/10.1177/2158244019828847",k:"Revisión sistemática",oa:true},
+ {a:"Labrecque, L. I., Markos, E., y Milne, G. R.",y:2011,t:"Online personal branding: Processes, challenges, and implications",s:"<i>Journal of Interactive Marketing, 25</i>(1), 37–50.",u:"https://doi.org/10.1016/j.intmar.2010.09.002",k:"Investigación empírica"},
+ {a:"Marwick, A. E., y boyd, d.",y:2011,t:"I tweet honestly, I tweet passionately: Twitter users, context collapse, and the imagined audience",s:"<i>New Media &amp; Society, 13</i>(1), 114–133.",u:"https://doi.org/10.1177/1461444810365313",k:"Investigación empírica"},
+ {a:"Schau, H. J., y Gilly, M. C.",y:2003,t:"We are what we post? Self-presentation in personal web space",s:"<i>Journal of Consumer Research, 30</i>(3), 385–404.",u:"https://doi.org/10.1086/378616",k:"Investigación empírica"},
+ {a:"Khedher, M.",y:2019,t:"Conceptualizing and researching personal branding effects on the employability",s:"<i>Journal of Brand Management, 26</i>(2), 99–109.",u:"https://doi.org/10.1057/s41262-018-0117-1",k:"Artículo científico"},
+ {a:"Goffman, E.",y:1959,t:"The presentation of self in everyday life",s:"Doubleday.",u:"https://scholar.google.com/scholar?q=Goffman+1959+The+presentation+of+self+in+everyday+life",k:"Libro académico",search:true},
+ {a:"Pérez Ortega, A.",y:2008,t:"Marca personal",s:"ESIC Editorial.",u:"https://scholar.google.com/scholar?q=P%C3%A9rez+Ortega+Marca+personal+ESIC",k:"Libro académico",search:true},
+ {a:"Sinek, S.",y:"2009b",t:"Start with why: How great leaders inspire everyone to take action",s:"Portfolio.",u:"https://simonsinek.com/",k:"Libro académico",note:"Libro de divulgación; enlace al sitio oficial del autor."},
+ {a:"Peters, T.",y:"1997, 31 de agosto",t:"The brand called you",s:"<i>Fast Company</i>.",u:"https://www.fastcompany.com/28905/brand-called-you",k:"Publicación institucional",oa:true},
+ {a:"O’Reilly, T.",y:"2005, 30 de septiembre",t:"What is Web 2.0: Design patterns and business models for the next generation of software",s:"O’Reilly Media.",u:"https://www.oreilly.com/pub/a/web2/archive/what-is-web-20.html",k:"Publicación institucional",oa:true},
+ {a:"Instituto Nacional de Estadística y Geografía [INEGI]",y:2025,t:"Encuesta Nacional sobre Disponibilidad y Uso de Tecnologías de la Información en los Hogares (ENDUTIH) 2024 [Comunicado de prensa]",s:"INEGI.",u:"https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/endutih/ENDUTIH_24_RR.pdf",k:"Publicación institucional",oa:true},
+ {a:"Miao, F., y Holmes, W.",y:2023,t:"Guidance for generative AI in education and research",s:"UNESCO.",u:"https://unesdoc.unesco.org/ark:/48223/pf0000386693",k:"Publicación institucional",oa:true},
+ {a:"Brown, B.",y:"2010, junio",t:"The power of vulnerability [Video]",s:"TED Conferences.",u:"https://www.ted.com/talks/brene_brown_the_power_of_vulnerability",k:"Documentación oficial",oa:true},
+ {a:"Sinek, S.",y:"2009a, septiembre",t:"How great leaders inspire action [Video]",s:"TED Conferences.",u:"https://www.ted.com/talks/simon_sinek_how_great_leaders_inspire_action",k:"Documentación oficial",oa:true},
+ {a:"TED.",y:"s. f.",t:"Brené Brown [Perfil de ponente]",s:"TED Conferences.",u:"https://www.ted.com/speakers/brene_brown",k:"Documentación oficial",oa:true},
+ {a:"LinkedIn.",y:"s. f.",t:"About LinkedIn",s:"LinkedIn Corporation.",u:"https://about.linkedin.com/",k:"Documentación oficial",oa:true},
+ {a:"TikTok.",y:"2020, 18 de junio",t:"How TikTok recommends videos #ForYou",s:"TikTok Newsroom.",u:"https://newsroom.tiktok.com/en-us/how-tiktok-recommends-videos-for-you",k:"Documentación oficial",oa:true}
+];
+var KINDS=["Todas","Libro académico","Artículo científico","Revisión sistemática","Investigación empírica","Publicación institucional","Documentación oficial"];
+$("#refFilters").innerHTML=KINDS.map(function(k,i){return '<button class="filter-btn'+(i?"":" on")+'" type="button" aria-pressed="'+(!i)+'" data-k="'+k+'">'+k+'</button>'}).join("");
+function paintRefs(k){$("#refGrid").innerHTML=REFS.filter(function(r){return k==="Todas"||r.k===k}).map(function(r){return '<div class="card ref-card"><div class="row" style="justify-content:space-between"><span class="tag">'+r.k+'</span>'+(r.oa?'<span class="tag example">Acceso abierto</span>':"")+'</div><div class="rt">'+esc(r.t)+'</div><div class="ra">'+esc(r.a)+'</div><div class="ry">'+esc(String(r.y))+'</div>'+(r.note?'<div class="small muted">'+r.note+'</div>':"")+'<div class="rl"><a class="btn btn-g btn-sm" href="'+r.u+'" target="_blank" rel="noopener">'+(r.search?"Buscar en Google Scholar ↗":"Abrir original ↗")+'</a>'+(r.ft?'<a class="btn btn-g btn-sm" href="'+r.ft+'" target="_blank" rel="noopener">Texto completo (PMC) ↗</a>':"")+'</div></div>'}).join("")}
+paintRefs("Todas");
+$$("#refFilters button").forEach(function(b){b.addEventListener("click",function(){$$("#refFilters button").forEach(function(x){x.classList.remove("on");x.setAttribute("aria-pressed","false")});b.classList.add("on");b.setAttribute("aria-pressed","true");paintRefs(b.dataset.k)})});
+var sortKey=function(r){return (r.a+" "+r.y).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’']/g,"")};
+$("#apaList").innerHTML=REFS.slice().sort(function(a,b){return sortKey(a)<sortKey(b)?-1:1}).map(function(r){var isBook=r.k==="Libro académico";return '<p class="apa">'+esc(r.a)+" ("+esc(String(r.y))+"). "+(isBook||/Video|Perfil|Comunicado|About|ForYou|Web 2\.0|Guidance/.test(r.t)?"<i>"+esc(r.t)+"</i>":esc(r.t))+". "+r.s+(r.search?"":' <a href="'+r.u+'" target="_blank" rel="noopener">'+r.u+"</a>")+"</p>"}).join("");
+
+/* ---------------- Enlaces externos ---------------- */
+var EXT=[["LinkedIn","https://www.linkedin.com/","Red profesional para perfil y networking."],["Instagram","https://www.instagram.com/","Imagen, video corto y comunidad."],["TikTok","https://www.tiktok.com/","Video vertical y descubrimiento."],["Facebook","https://www.facebook.com/","Comunidades, grupos y páginas."],["YouTube","https://www.youtube.com/","Video buscable y de larga duración."],["Canva","https://www.canva.com/","Diseño con plantillas."],["Adobe Express","https://www.adobe.com/express/","Gráficos y video rápidos."],["Notion","https://www.notion.com/","Notas y calendario editorial."],["Trello","https://trello.com/","Tableros para tareas de contenido."],["Google Analytics","https://analytics.google.com/","Analítica de un sitio web propio."],["ChatGPT","https://chatgpt.com/","Asistente de IA generativa."],["Claude","https://claude.ai/","Asistente de IA para textos."]];
+$("#extLinks").innerHTML=EXT.map(function(e){return '<div class="card"><a href="'+e[1]+'" target="_blank" rel="noopener"><b>'+e[0]+' ↗</b></a><p class="small muted" style="margin:4px 0 0">'+e[2]+'</p></div>'}).join("");
+
+/* ---------------- Borrar todo ---------------- */
+$("#resetAll").addEventListener("click",function(){var b=$("#resetAll");if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Pulsa otra vez para confirmar";return}
+ ["visited","sim","plan","pres","survey","quizBest"].forEach(store.del);visited=[];plan=[];resp=[];paintVisited();paintCal();paintRes();b.dataset.c="";b.textContent="Datos borrados"});
+})();
+</script>
+</body>
+</html>
